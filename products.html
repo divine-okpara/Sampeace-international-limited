@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products Range | Sampeace International Limited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#C0111F;--red-dark:#930D18;--black:#0D0D0D;--steel:#1C1C1C;
+  --mid:#2E2E2E;--iron:#4A4A4A;--smoke:#8A8A8A;--silver:#C8C8C8;
+  --offwhite:#F5F4F2;--white:#FFFFFF;
+}
+body{font-family:'Barlow',sans-serif;background:var(--offwhite);color:var(--black)}
+a{text-decoration:none;color:inherit}ul{list-style:none}img{display:block;max-width:100%}
+
+/* ─── SCROLL ANIMATIONS (matches about.html) ─── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.reveal--left{transform:translateX(-40px)}
+.reveal.reveal--right{transform:translateX(40px)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ─── TOP BAR ─── */
+.top-bar{background:var(--black);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:12.5px;letter-spacing:.06em;color:var(--silver)}
+.top-bar__left{display:flex;align-items:center;gap:6px}
+.top-bar__left svg{color:var(--red);flex-shrink:0}
+.top-bar__left a{color:var(--white);font-weight:600;transition:color .2s}
+.top-bar__left a:hover{color:var(--red)}
+.top-bar__right{display:flex;align-items:center;gap:28px}
+.top-bar__right a{color:var(--silver);display:flex;align-items:center;gap:6px;transition:color .2s;font-size:12px}
+.top-bar__right a:hover{color:var(--white)}
+.top-bar__right a svg{width:15px;height:15px}
+.cart-badge{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:var(--white);border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700}
+
+/* ─── HEADER / NAV — identical to about.html ─── */
+.site-header{position:sticky;top:0;z-index:1000}
+.main-nav{background:var(--white);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:3px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-logo__text{display:flex;flex-direction:column;line-height:1.1}
+.nav-logo__name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.04em;color:var(--black);text-transform:uppercase}
+.nav-logo__name span{color:var(--red)}
+.nav-logo__sub{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);font-weight:500}
+.nav-links{display:flex;align-items:center;height:100%}
+.nav-links>li{position:relative;height:100%;display:flex;align-items:center}
+.nav-links>li>a{display:flex;align-items:center;gap:5px;padding:0 18px;height:100%;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);transition:color .2s;white-space:nowrap;position:relative}
+.nav-links>li>a:hover,.nav-links>li:hover>a{color:var(--red)}
+.chevron{width:10px;height:10px;transition:transform .25s;opacity:.5}
+.nav-links>li:hover>a .chevron{transform:rotate(180deg);opacity:1}
+.nav-links>li>a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform .25s ease}
+.nav-links>li>a:hover::after,.nav-links>li:hover>a::after,.active-link::after{transform:scaleX(1)!important}
+.simple-menu{position:absolute;top:100%;left:0;background:var(--white);min-width:220px;box-shadow:0 12px 48px rgba(0,0,0,.12);border-top:3px solid var(--red);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;transform:translateY(8px);pointer-events:none}
+.nav-links>li:hover .simple-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.simple-menu li a{display:block;padding:12px 20px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid #F5F5F5;transition:background .15s,color .15s}
+.simple-menu li:last-child a{border-bottom:none}
+.simple-menu li a:hover{background:var(--offwhite);color:var(--red)}
+.mega-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(8px);background:var(--white);min-width:700px;box-shadow:0 12px 48px rgba(0,0,0,.14);border-top:3px solid var(--red);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.nav-links>li:hover .mega-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.mega-menu__inner{display:grid;grid-template-columns:repeat(3,1fr)}
+.mega-col{padding:24px;border-right:1px solid #F0F0F0}
+.mega-col:last-child{border-right:none}
+.mega-col__title{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #EFEFEF}
+.mega-col ul{display:flex;flex-direction:column;gap:2px}
+.mega-col ul li a{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:4px;transition:background .15s}
+.mega-col ul li a:hover{background:var(--offwhite)}
+.mega-link__icon{width:30px;height:30px;background:#F2F2F2;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mega-col ul li a:hover .mega-link__icon{background:#FFECEE}
+.mega-link__icon svg{width:14px;height:14px;color:var(--iron)}
+.mega-col ul li a:hover .mega-link__icon svg{color:var(--red)}
+.mega-link__text{display:flex;flex-direction:column}
+.mega-link__name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--steel);line-height:1.2}
+.mega-col ul li a:hover .mega-link__name{color:var(--red)}
+.mega-link__desc{font-size:11px;color:var(--smoke);line-height:1.3}
+.mega-promo{grid-column:span 3;background:var(--black);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.mega-promo__text{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--silver)}
+.mega-promo__text span{color:var(--red)}
+.mega-promo__cta{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--red);padding:8px 20px;border-radius:2px;transition:background .2s}
+.mega-promo__cta:hover{background:var(--red-dark)}
+.nav-cta{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:var(--white)!important;padding:10px 22px;border-radius:2px;margin-left:12px;transition:background .2s!important;white-space:nowrap;flex-shrink:0}
+.nav-cta:hover{background:var(--red-dark)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--steel);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;flex-direction:column;background:var(--white);border-top:3px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{display:block;padding:15px 24px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid #F0F0F0}
+.mobile-menu a:hover{color:var(--red);background:var(--offwhite)}
+.mobile-menu .mobile-cta{margin:16px;text-align:center;background:var(--red);color:var(--white);border-radius:2px;border-bottom:none}
+
+/* ─── PAGE HERO ─── */
+.page-hero{background:var(--black);padding:80px 40px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(192,17,31,.2) 0%,transparent 70%)}
+.page-hero-inner{max-width:1280px;margin:0 auto;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:16px}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.breadcrumb a{color:rgba(255,255,255,.35);transition:color .2s}
+.breadcrumb a:hover{color:var(--red)}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,7vw,88px);font-weight:900;text-transform:uppercase;color:var(--white);line-height:.92;letter-spacing:-.01em}
+.page-hero h1 em{font-style:normal;color:var(--red);display:block}
+.page-hero p{font-size:16px;color:rgba(255,255,255,.5);line-height:1.65;font-weight:300;margin-top:20px;max-width:520px}
+.hero-count{font-family:'Barlow Condensed',sans-serif;font-size:clamp(80px,12vw,160px);font-weight:900;color:rgba(255,255,255,.04);line-height:1;flex-shrink:0;user-select:none;margin-bottom:-16px}
+
+/* Ticker — matches about.html hero */
+.ticker-wrap{position:absolute;bottom:0;left:0;right:0;height:36px;background:var(--red);overflow:hidden;display:flex;align-items:center}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite}
+.ticker-track span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:0 40px}
+.ticker-track .dot{color:rgba(255,255,255,.3);padding:0}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── FILTER BAR ─── */
+.filter-bar{background:var(--white);border-bottom:1px solid #E8E8E8;position:sticky;top:116px;z-index:100}
+.filter-bar-inner{max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+.filter-bar-inner::-webkit-scrollbar{display:none}
+.filter-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);padding:15px 22px;border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;flex-shrink:0}
+.filter-btn:hover{color:var(--black)}
+.filter-btn.active{color:var(--red);border-bottom-color:var(--red)}
+
+/* ─── PRODUCTS WRAPPER ─── */
+.products-wrapper{max-width:1280px;margin:0 auto;padding:0 40px}
+
+/* Category header */
+.cat-header{padding:72px 0 32px;border-bottom:2px solid var(--black);margin-bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.cat-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.cat-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,3.5vw,42px);font-weight:900;text-transform:uppercase;color:var(--black);line-height:.95}
+.cat-count{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:#EBEBEB;line-height:1;flex-shrink:0}
+
+/* Product detail card */
+.product-detail{display:grid;grid-template-columns:420px 1fr;border-bottom:1px solid #E0E0E0;transition:background .2s}
+.product-detail:hover{background:rgba(255,255,255,.7)}
+.product-detail:nth-child(even){grid-template-columns:1fr 420px}
+.product-detail:nth-child(even) .pd-image{order:2}
+.product-detail:nth-child(even) .pd-body{order:1}
+.pd-image{background:var(--steel);display:flex;align-items:center;justify-content:center;min-height:340px;position:relative;overflow:hidden}
+.pd-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:brightness(.85)}
+.product-detail:hover .pd-image img{transform:scale(1.04);filter:brightness(.95)}
+.pd-img-ph{width:88px;height:88px;opacity:.1;position:relative;z-index:1}
+.pd-img-ph svg{width:100%;height:100%;color:var(--white)}
+/* hide placeholder when image loads */
+.pd-image img + .pd-img-ph{display:none}
+.pd-num{position:absolute;top:20px;left:20px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.22em;color:rgba(255,255,255,.5);background:rgba(0,0,0,.4);padding:4px 12px;backdrop-filter:blur(6px);z-index:2}
+.pd-body{padding:48px 52px;display:flex;flex-direction:column;justify-content:center}
+.pd-cat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:12px}
+.pd-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,2.8vw,34px);font-weight:900;text-transform:uppercase;color:var(--black);line-height:1.02;letter-spacing:-.01em;margin-bottom:18px}
+.pd-desc{font-size:15px;color:var(--iron);line-height:1.75;font-weight:300;max-width:500px;margin-bottom:24px}
+.pd-features{margin-bottom:28px}
+.pd-features-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:10px}
+.pd-feature-list{display:flex;flex-direction:column;gap:6px}
+.pd-feature-list li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--iron);line-height:1.4}
+.pd-feature-list li::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0}
+.pd-specs{display:flex;gap:28px;flex-wrap:wrap;padding:20px 0;border-top:1px solid #EFEFEF;border-bottom:1px solid #EFEFEF;margin-bottom:28px}
+.spec{display:flex;flex-direction:column;gap:3px}
+.spec__label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);font-weight:700}
+.spec__value{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--black)}
+.pd-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-red{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;border-radius:2px;transition:background .2s,gap .2s}
+.btn-red:hover{background:var(--red-dark);gap:14px}
+.btn-dark{display:inline-flex;align-items:center;gap:10px;background:var(--black);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;border-radius:2px;transition:background .2s,gap .2s}
+.btn-dark:hover{background:var(--steel);gap:14px}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:12px 28px;border-radius:2px;border:1.5px solid #CDCDCD;transition:border-color .2s,color .2s}
+.btn-outline:hover{border-color:var(--black)}
+
+/* ─── CTA BANNER — matches about.html ─── */
+.cta-banner{background:var(--black);padding:80px 40px;position:relative;overflow:hidden;margin-top:80px}
+.cta-banner::before{content:'SAMPEACE';position:absolute;right:-60px;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-size:180px;font-weight:900;color:rgba(255,255,255,.025);text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.cta-inner{max-width:1280px;margin:0 auto;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.cta-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:10px}
+.cta-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;text-transform:uppercase;color:var(--white);line-height:.95}
+.cta-title em{font-style:normal;color:var(--red)}
+.cta-actions{display:flex;gap:12px;flex-direction:column;flex-shrink:0}
+.contact-note{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.45)}
+.contact-note svg{color:var(--red);width:15px;height:15px;flex-shrink:0}
+.contact-note strong{color:rgba(255,255,255,.8)}
+
+/* ─── FOOTER — identical to about.html ─── */
+.footer{background:#080808;padding:72px 40px 0}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-brand__name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:var(--white);letter-spacing:.04em;margin-bottom:4px}
+.footer-brand__name span{color:var(--red)}
+.footer-brand__sub{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:18px}
+.footer-brand__desc{font-size:13px;color:#666;line-height:1.7;max-width:280px;margin-bottom:24px}
+.footer-social{display:flex;gap:10px}
+.footer-social a{width:36px;height:36px;background:#1C1C1C;border-radius:4px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.footer-social a:hover{background:var(--red)}
+.footer-social svg{width:15px;height:15px;color:var(--silver)}
+.footer-col__title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--smoke);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #1E1E1E}
+.footer-links{display:flex;flex-direction:column;gap:9px}
+.footer-links a{font-size:13px;color:#666;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-contact-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.footer-contact-item svg{width:14px;height:14px;color:var(--red);flex-shrink:0;margin-top:2px}
+.footer-contact-item span{font-size:13px;color:#666;line-height:1.5}
+.footer-contact-item a{color:#999;transition:color .2s}
+.footer-contact-item a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.footer-bottom p{font-size:12px;color:#444}
+.footer-bottom span{color:var(--red)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .product-detail,.product-detail:nth-child(even){grid-template-columns:1fr}
+  .product-detail:nth-child(even) .pd-image,.product-detail:nth-child(even) .pd-body{order:unset}
+  .pd-image{min-height:260px}
+  .pd-body{padding:32px 28px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:768px){
+  .top-bar{padding:0 20px}
+  .top-bar__right .hide-mobile{display:none}
+  .main-nav{padding:0 20px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .page-hero{padding:60px 20px}
+  .filter-bar-inner,.products-wrapper{padding-left:20px;padding-right:20px}
+  .cat-header{flex-direction:column;align-items:flex-start}
+  .cat-count{display:none}
+  .cta-banner{padding:60px 20px;margin-top:60px}
+  .cta-inner{flex-direction:column}
+  .footer{padding:60px 20px 0}
+  .footer-grid{grid-template-columns:1fr}
+  .pd-body{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <!-- TOP BAR — same as about.html -->
+  <div class="top-bar">
+    <div class="top-bar__left">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Let's talk! &nbsp;<a href="https://wa.me/2349019733420" target="_blank">+234 9019733420</a>
+    </div>
+    <div class="top-bar__right">
+      <a href="shop.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Cart&nbsp;<span class="cart-badge" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN NAV — identical structure to about.html -->
+  <nav class="main-nav">
+    <a href="index.html">
+      <div class="nav-logo__text">
+        <span class="nav-logo__name">Sam<span>peace</span></span>
+        <span class="nav-logo__sub">International Limited</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="about.html">About Us <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <ul class="simple-menu">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="about.html#mission">Mission &amp; Vision</a></li>
+          <li><a href="about.html#team">Our Team</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="products.html" class="active-link">Products <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="mega-menu"><div class="mega-menu__inner">
+          <div class="mega-col"><div class="mega-col__title">Filling Lines</div><ul>
+            <li><a href="products.html#liquid-packaging"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2h8l2 4H6L8 2z"/><rect x="4" y="6" width="16" height="16" rx="1"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Liquid Packaging</span><span class="mega-link__desc">Auto liquid filler</span></span></a></li>
+            <li><a href="products.html#bottle-filling"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6v4H9zM7 6h10l1 16H6L7 6z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Wash-Fill-Cap Line</span><span class="mega-link__desc">Complete bottling line</span></span></a></li>
+            <li><a href="products.html#carbonated"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Carbonated Drinks</span><span class="mega-link__desc">CSD filling &amp; capping</span></span></a></li>
+          </ul></div>
+          <div class="mega-col"><div class="mega-col__title">Specialised</div><ul>
+            <li><a href="products.html#5gallon"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/></svg></span><span class="mega-link__text"><span class="mega-link__name">5 Gallon Machine</span><span class="mega-link__desc">Large bottle WFC</span></span></a></li>
+            <li><a href="products.html#monoblock"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Monoblock Machine</span><span class="mega-link__desc">Compact WFC unit</span></span></a></li>
+            <li><a href="products.html#blowmoulding"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Blow Moulding</span><span class="mega-link__desc">PET bottle making</span></span></a></li>
+          </ul></div>
+          <div class="mega-col"><div class="mega-col__title">Packaging</div><ul>
+            <li><a href="products.html#purewater"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l-7 9h14L12 2z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Pure Water Line</span><span class="mega-link__desc">Complete production</span></span></a></li>
+            <li><a href="products.html#sleeve-wrapper"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Sleeve Wrapper</span><span class="mega-link__desc">Shrink tunnel</span></span></a></li>
+            <li><a href="products.html#shrink-packing"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Shrink Packing</span><span class="mega-link__desc">Thermal packing</span></span></a></li>
+          </ul></div>
+          <div class="mega-promo"><span class="mega-promo__text">Need a <span>custom quote</span> for your bottling line?</span><a href="contact.html" class="mega-promo__cta">Request a Quote &rarr;</a></div>
+        </div></div>
+      </li>
+      <li><a href="partners.html">Partners</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- MOBILE MENU — same pages as about.html -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="products.html">Products</a>
+    <a href="partners.html">Partners</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="mobile-cta">Get a Quote &rarr;</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ─── PAGE HERO ─── -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="reveal">
+      <div class="breadcrumb"><a href="index.html">Home</a>&nbsp;/&nbsp;<span style="color:rgba(255,255,255,.55)">Products</span></div>
+      <h1>Products <em>Range</em></h1>
+      <p>Nine world-class bottling and packaging machines — from sachet water lines to carbonated drink filling and full PET bottle manufacture.</p>
+    </div>
+    <div class="hero-count reveal reveal--right reveal-delay-2">09</div>
+  </div>
+  <!-- Ticker — same as about.html -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Liquid Packaging</span><span class="dot">·</span>
+      <span>Wash-Fill-Cap Lines</span><span class="dot">·</span>
+      <span>Carbonated Drink Filling</span><span class="dot">·</span>
+      <span>5 Gallon Machines</span><span class="dot">·</span>
+      <span>PET Blow Moulding</span><span class="dot">·</span>
+      <span>Pure Water Lines</span><span class="dot">·</span>
+      <span>Sleeve Wrapper</span><span class="dot">·</span>
+      <span>Shrink Packing</span><span class="dot">·</span>
+      <!-- duplicate for seamless loop -->
+      <span>Liquid Packaging</span><span class="dot">·</span>
+      <span>Wash-Fill-Cap Lines</span><span class="dot">·</span>
+      <span>Carbonated Drink Filling</span><span class="dot">·</span>
+      <span>5 Gallon Machines</span><span class="dot">·</span>
+      <span>PET Blow Moulding</span><span class="dot">·</span>
+      <span>Pure Water Lines</span><span class="dot">·</span>
+      <span>Sleeve Wrapper</span><span class="dot">·</span>
+      <span>Shrink Packing</span><span class="dot">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FILTER BAR ─── -->
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+    <button class="filter-btn active" data-filter="all">All Products</button>
+    <button class="filter-btn" data-filter="filling">Filling Lines</button>
+    <button class="filter-btn" data-filter="specialised">Specialised</button>
+    <button class="filter-btn" data-filter="packaging">Packaging</button>
+  </div>
+</div>
+
+<!-- ─── PRODUCTS ─── -->
+<div class="products-wrapper">
+
+  <!-- CATEGORY: FILLING LINES -->
+  <div class="cat-header reveal" id="filling">
+    <div><div class="cat-eyebrow">Category 01</div><div class="cat-title">Filling Lines</div></div>
+    <div class="cat-count">03</div>
+  </div>
+
+  <!-- 01 Automatic Liquid Packaging -->
+  <div class="product-detail reveal" data-cat="filling" id="liquid-packaging">
+    <div class="pd-image">
+      <img src="images/mineralfiller2.jpg" alt="Automatic Liquid Packaging Machine" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 2h8l2 4H6L8 2z"/><rect x="4" y="6" width="16" height="16" rx="1"/><line x1="12" y1="10" x2="12" y2="18"/></svg></div>
+      <span class="pd-num">01</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Filling Lines</div>
+      <h2 class="pd-title">Automatic Liquid Packaging Machine</h2>
+      <p class="pd-desc">A fully automated, servo-driven liquid packaging system designed for water, juice, milk, oil, and other free-flowing liquids. Features a PLC touch-screen control panel, high-precision filling nozzles, and a continuous operation mode for maximum throughput on your production floor.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Fully automatic filling, sealing, and cutting in one pass</li>
+          <li>Servo motor driven for precise volume control (±0.5% accuracy)</li>
+          <li>PLC + HMI touch-screen with recipe memory</li>
+          <li>Stainless steel food-grade contact parts (SS 304/316)</li>
+          <li>Compatible with PE film, laminated film, and aluminium foil</li>
+          <li>Auto-stop with empty-bag detection</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Speed</span><span class="spec__value">2,000–8,000 pcs/hr</span></div>
+        <div class="spec"><span class="spec__label">Fill Volume</span><span class="spec__value">100ml – 2L</span></div>
+        <div class="spec"><span class="spec__label">Control</span><span class="spec__value">PLC + Touch Screen</span></div>
+        <div class="spec"><span class="spec__label">Power</span><span class="spec__value">380V / 50Hz</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#liquid-packaging" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 Bottle Washing Filling Capping -->
+  <div class="product-detail reveal" data-cat="filling" id="bottle-filling">
+    <div class="pd-image">
+      <img src="images/automatic3.jpg" alt="Automatic Bottle Washing Filling Capping" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 2h6v4H9zM7 6h10l1 16H6L7 6z"/></svg></div>
+      <span class="pd-num">02</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Filling Lines</div>
+      <h2 class="pd-title">Automatic Bottle Washing, Filling &amp; Capping Line</h2>
+      <p class="pd-desc">An integrated, fully automatic production line that combines bottle rinsing, precision gravity or pressure filling, and torque-controlled capping in a single continuous operation. Built entirely from food-grade stainless steel, suitable for still water, juice, energy drinks, and liquid condiments in PET or glass bottles.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>3-in-1 inline system: wash, fill, cap — zero manual handling</li>
+          <li>Gravity and counter-pressure filling options available</li>
+          <li>Torque-controlled capping with cap elevator and sorter</li>
+          <li>Bottle gripper neck handling — no bottle contact with liquid paths</li>
+          <li>CIP (Clean-in-Place) compatible piping</li>
+          <li>Variable speed control via inverter drive</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Speed</span><span class="spec__value">1,500–5,000 bph</span></div>
+        <div class="spec"><span class="spec__label">Bottle Type</span><span class="spec__value">PET / Glass</span></div>
+        <div class="spec"><span class="spec__label">Material</span><span class="spec__value">SS 304/316</span></div>
+        <div class="spec"><span class="spec__label">Fill Type</span><span class="spec__value">Gravity / Pressure</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#bottle-filling" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 Carbonated -->
+  <div class="product-detail reveal" data-cat="filling" id="carbonated">
+    <div class="pd-image">
+      <img src="images/carbonatedcoke.jpg" alt="Carbonated Drink Filling" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+      <span class="pd-num">03</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Filling Lines</div>
+      <h2 class="pd-title">Carbonated Drink Bottle Filling &amp; Capping Machine</h2>
+      <p class="pd-desc">An isobaric (counter-pressure) filling machine purpose-built for carbonated soft drinks, beer, sparkling water, and energy drinks. Maintains CO&#8322; content throughout the filling process by equalising bottle and tank pressure before filling — resulting in zero foam, precise volumes, and maximum gas retention.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Isobaric filling valve system eliminates CO&#8322; loss and foaming</li>
+          <li>Pre-pressurisation of bottles before filling</li>
+          <li>High-speed rotary design for maximum output</li>
+          <li>Compatible with crown caps, plastic screw caps, and ROPP caps</li>
+          <li>Integrated CO&#8322; dosing system available</li>
+          <li>SUS 316L product contact parts; full CIP capability</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Speed</span><span class="spec__value">3,000–12,000 bph</span></div>
+        <div class="spec"><span class="spec__label">CO&#8322; Retention</span><span class="spec__value">&#8805; 99%</span></div>
+        <div class="spec"><span class="spec__label">Fill System</span><span class="spec__value">Isobaric</span></div>
+        <div class="spec"><span class="spec__label">Cap Type</span><span class="spec__value">Crown / Screw / ROPP</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#carbonated" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY: SPECIALISED -->
+  <div class="cat-header reveal" id="specialised">
+    <div><div class="cat-eyebrow">Category 02</div><div class="cat-title">Specialised Machines</div></div>
+    <div class="cat-count">03</div>
+  </div>
+
+  <!-- 04 5 Gallon -->
+  <div class="product-detail reveal" data-cat="specialised" id="5gallon">
+    <div class="pd-image">
+      <img src="images/gallon.jpg" alt="5 Gallon Machine" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/></svg></div>
+      <span class="pd-num">04</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Specialised</div>
+      <h2 class="pd-title">5 Gallon Bottle Wash-Fill-Cap Machine</h2>
+      <p class="pd-desc">Specifically engineered for the high-demand dispenser water industry. This machine handles the full cycle for 18.9L (5 US gallon) re-usable polycarbonate or PET bottles — exterior brushing, interior high-pressure rinse, volumetric filling, and press-fit or screw cap sealing — all in an automated inline process.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Exterior bottle washing with rotating brushes and detergent injection</li>
+          <li>4-stage interior rinse: pre-rinse, chemical wash, clean water rinse, ozone rinse</li>
+          <li>Volume-accurate filling with high-flow valve</li>
+          <li>Automatic cap feeder and press/screw capper</li>
+          <li>Bottle label peeling unit (optional)</li>
+          <li>Output conveyor with drip-dry station</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Speed</span><span class="spec__value">Up to 450 bph</span></div>
+        <div class="spec"><span class="spec__label">Bottle Size</span><span class="spec__value">18.9L (5 Gallon)</span></div>
+        <div class="spec"><span class="spec__label">Wash Stages</span><span class="spec__value">4-Stage</span></div>
+        <div class="spec"><span class="spec__label">Cap Type</span><span class="spec__value">Press-fit / Screw</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#5gallon" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 Monoblock -->
+  <div class="product-detail reveal" data-cat="specialised" id="monoblock">
+    <div class="pd-image">
+      <img src="images/packaging3.png" alt="Monoblock Machine" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg></div>
+      <span class="pd-num">05</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Specialised</div>
+      <h2 class="pd-title">Monoblock Washing, Filling &amp; Capping Machine</h2>
+      <p class="pd-desc">A compact, single-block unit that consolidates bottle washing, filling, and capping into one space-saving machine footprint. The monoblock design eliminates inter-machine conveyor segments, significantly reducing floor space requirements, contamination risk, and changeover time. Ideal for small to medium beverage and water operations.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Single-unit design — wash, fill, and cap without separate conveyors</li>
+          <li>Star-wheel bottle transfer between functional zones</li>
+          <li>Minimal footprint — fits in space-constrained production areas</li>
+          <li>Easy format changeover for different bottle sizes (no tools required)</li>
+          <li>Gravity or electronic volumetric filling available</li>
+          <li>Suitable for still water, juice, and non-carbonated beverages</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Speed</span><span class="spec__value">1,000–4,000 bph</span></div>
+        <div class="spec"><span class="spec__label">Footprint</span><span class="spec__value">Compact / Single Unit</span></div>
+        <div class="spec"><span class="spec__label">Operations</span><span class="spec__value">3-in-1</span></div>
+        <div class="spec"><span class="spec__label">Fill Type</span><span class="spec__value">Gravity / Volumetric</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#monoblock" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 PET Blow Moulding -->
+  <div class="product-detail reveal" data-cat="specialised" id="blowmoulding">
+    <div class="pd-image">
+      <img src="images/moulding1.png" alt="PET Blow Moulding" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2C8 2 5 6 5 10c0 5 7 12 7 12s7-7 7-12c0-4-3-8-7-8z"/></svg></div>
+      <span class="pd-num">06</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Specialised</div>
+      <h2 class="pd-title">PET Bottle Stretch Blow Moulding Machine</h2>
+      <p class="pd-desc">Manufacture your own PET bottles on-site directly from preforms — eliminating the need to buy pre-made bottles and reducing overall packaging costs by up to 30%. The stretch blow moulding process heats preforms and biaxially stretches them in a precision mould for consistent wall thickness, high optical clarity, and excellent pressure resistance.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Biaxial stretch blow moulding for superior bottle strength and clarity</li>
+          <li>Available in 1 to 6 cavity configurations</li>
+          <li>Infrared preform heating with precision temperature zoning</li>
+          <li>Quick-change mould system — swap bottle sizes in under 30 minutes</li>
+          <li>Produces bottles from 200ml to 5L</li>
+          <li>Reduces bottle procurement costs by 25–35%</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Output</span><span class="spec__value">500–6,000 bph</span></div>
+        <div class="spec"><span class="spec__label">Cavities</span><span class="spec__value">1 – 6 Cavity</span></div>
+        <div class="spec"><span class="spec__label">Bottle Range</span><span class="spec__value">200ml – 5L</span></div>
+        <div class="spec"><span class="spec__label">Heating</span><span class="spec__value">Infrared IR</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#blowmoulding" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY: PACKAGING -->
+  <div class="cat-header reveal" id="packaging">
+    <div><div class="cat-eyebrow">Category 03</div><div class="cat-title">Packaging Equipment</div></div>
+    <div class="cat-count">03</div>
+  </div>
+
+  <!-- 07 Pure Water -->
+  <div class="product-detail reveal" data-cat="packaging" id="purewater">
+    <div class="pd-image">
+      <img src="images/purewaterfilter.jpg" alt="Pure Water Production Line" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2l-7 9h14L12 2z"/><rect x="5" y="11" width="14" height="9" rx="1"/></svg></div>
+      <span class="pd-num">07</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Packaging Equipment</div>
+      <h2 class="pd-title">Pure Water Production Line</h2>
+      <p class="pd-desc">A complete, end-to-end sachet pure water production system covering every stage from raw water treatment to finished packaged sachet — purification (multi-stage filtration, UV sterilisation, reverse osmosis), sachet film feeding, filling, sealing, date-coding, and conveying. Built to full NAFDAC compliance for the Nigerian market.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Multi-stage water treatment: sediment filter, carbon filter, RO membrane, UV steriliser</li>
+          <li>Continuous horizontal form-fill-seal sachet machine</li>
+          <li>Automatic roll film feeding with splice detection</li>
+          <li>Integrated date/batch coding (inkjet or hot stamp)</li>
+          <li>Output conveyor with sachet counting and bagging station</li>
+          <li>Full NAFDAC and NSDQF compliance design</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Output</span><span class="spec__value">2,000–10,000 pks/hr</span></div>
+        <div class="spec"><span class="spec__label">Bag Size</span><span class="spec__value">500ml / 750ml / 1L</span></div>
+        <div class="spec"><span class="spec__label">Standard</span><span class="spec__value">NAFDAC Compliant</span></div>
+        <div class="spec"><span class="spec__label">Treatment</span><span class="spec__value">RO + UV</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#purewater" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 Sleeve Wrapper -->
+  <div class="product-detail reveal" data-cat="packaging" id="sleeve-wrapper">
+    <div class="pd-image">
+      <img src="images/wrapper1.png" alt="Sleeve Wrapper Shrink Tunnel" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg></div>
+      <span class="pd-num">08</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Packaging Equipment</div>
+      <h2 class="pd-title">Sleeve Wrapper Shrink Tunnel</h2>
+      <p class="pd-desc">A professional sleeve labelling and shrink application system that applies a pre-printed PVC or POF sleeve label around each bottle, then passes it through a precision heat-shrink tunnel where the label conforms perfectly to the bottle's shape. Produces a high-gloss, tamper-evident, 360&deg; full-body label finish that dramatically improves shelf appeal.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Automatic sleeve cutting and application with servo-driven accuracy</li>
+          <li>Hot steam or hot air shrink tunnel — uniform heat distribution</li>
+          <li>Compatible with PVC, POF, and PETG sleeve materials</li>
+          <li>Adjustable for bottle diameters from 40mm to 120mm</li>
+          <li>Rejection system for mis-applied or missing sleeves</li>
+          <li>Integrates directly into existing production lines</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Speed</span><span class="spec__value">Up to 8,000 bph</span></div>
+        <div class="spec"><span class="spec__label">Label Type</span><span class="spec__value">PVC / POF / PETG</span></div>
+        <div class="spec"><span class="spec__label">Tunnel Temp</span><span class="spec__value">100–250&deg;C</span></div>
+        <div class="spec"><span class="spec__label">Bottle Dia.</span><span class="spec__value">40mm – 120mm</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#sleeve-wrapper" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 Thermal Shrink -->
+  <div class="product-detail reveal" data-cat="packaging" id="shrink-packing">
+    <div class="pd-image">
+      <img src="images/thermal2.jpg" alt="Thermal Shrink Packing Machine" onerror="this.style.display='none'">
+      <div class="pd-img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+      <span class="pd-num">09</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat">Packaging Equipment</div>
+      <h2 class="pd-title">Thermal Shrink Packing Machine</h2>
+      <p class="pd-desc">An automatic thermal shrink bundle packer that groups bottles into multi-pack formations (e.g. 2&#215;3, 3&#215;4, 4&#215;6) and wraps them in PE or POF shrink film before passing through a hot-air shrink tunnel. The result is a tight, tamper-evident bundle pack that is easy to handle, stack, and display on retail shelves — reducing secondary packaging costs significantly.</p>
+      <div class="pd-features">
+        <div class="pd-features-title">Key Features</div>
+        <ul class="pd-feature-list">
+          <li>Automatic bottle grouping and film wrapping in one machine</li>
+          <li>Adjustable lane dividers for multiple bottle counts and pack formats</li>
+          <li>Hot-air shrink tunnel with precision temperature and airflow control</li>
+          <li>Compatible with PE, POF, and PVC shrink film</li>
+          <li>Stainless steel frame — hygienic and corrosion-resistant</li>
+          <li>Optional top-load handle applicator available</li>
+        </ul>
+      </div>
+      <div class="pd-specs">
+        <div class="spec"><span class="spec__label">Speed</span><span class="spec__value">Up to 20 packs/min</span></div>
+        <div class="spec"><span class="spec__label">Film Type</span><span class="spec__value">PE / POF / PVC</span></div>
+        <div class="spec"><span class="spec__label">Pack Format</span><span class="spec__value">2&#215;3, 3&#215;4, 4&#215;6</span></div>
+        <div class="spec"><span class="spec__label">Tunnel</span><span class="spec__value">Hot Air Shrink</span></div>
+      </div>
+      <div class="pd-actions">
+        <a href="contact.html" class="btn-red">Get a Quote &rarr;</a>
+        <a href="shop.html#shrink-packing" class="btn-dark">View in Shop &rarr;</a>
+        <a href="contact.html" class="btn-outline">Request Spec Sheet</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /products-wrapper -->
+
+<!-- ─── CTA BANNER — same layout as about.html ─── -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="reveal">
+      <div class="cta-eyebrow">Need Help Choosing?</div>
+      <div class="cta-title">Let's Build Your<br><em>Production Line</em></div>
+    </div>
+    <div class="cta-actions reveal reveal-delay-2">
+      <a href="contact.html" class="btn-red" style="font-size:14px;padding:16px 36px;">Request a Free Quote &rarr;</a>
+      <div class="contact-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call us: <strong>+234 9019733420</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── FOOTER — identical to about.html ─── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand__name">Sam<span>peace</span></div>
+        <div class="footer-brand__sub">International Limited</div>
+        <p class="footer-brand__desc">Nigeria's trusted supplier of industrial bottling, filling, and packaging machinery. Serving clients across West Africa since 2009.</p>
+        <div class="footer-social">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://wa.me/2349019733420"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div><div class="footer-col__title">Products</div><div class="footer-links">
+        <a href="products.html#liquid-packaging">Liquid Packaging Machine</a>
+        <a href="products.html#bottle-filling">Wash-Fill-Cap Line</a>
+        <a href="products.html#carbonated">Carbonated Drink Machine</a>
+        <a href="products.html#5gallon">5 Gallon Machine</a>
+        <a href="products.html#monoblock">Monoblock Machine</a>
+        <a href="products.html#blowmoulding">PET Blow Moulding</a>
+        <a href="products.html#purewater">Pure Water Line</a>
+        <a href="products.html#sleeve-wrapper">Sleeve Wrapper</a>
+        <a href="products.html#shrink-packing">Shrink Packing Machine</a>
+      </div></div>
+      <div><div class="footer-col__title">Company</div><div class="footer-links">
+        <a href="about.html">Our Story</a>
+        <a href="about.html#mission">Mission &amp; Vision</a>
+        <a href="about.html#team">Our Team</a>
+        <a href="partners.html">Our Partners</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+      </div></div>
+      <div><div class="footer-col__title">Contact Us</div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12 12 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45 12 12 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+2349019733420">+234 9019733420</a></span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lagos, Nigeria</span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span><a href="mailto:info@sampeaceltd.com">info@sampeaceltd.com</a></span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Sampeace International Limited</span>. All rights reserved.</p>
+      <p style="font-size:11px;color:#333;">Bottling &amp; Packaging Machinery &middot; Lagos, Nigeria</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── HAMBURGER ── */
+var hamburger = document.getElementById('hamburger');
+var mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', function(){
+  mobileMenu.classList.toggle('open');
+  var s = hamburger.querySelectorAll('span');
+  if(mobileMenu.classList.contains('open')){
+    s[0].style.transform='translateY(7px) rotate(45deg)';
+    s[1].style.opacity='0';
+    s[2].style.transform='translateY(-7px) rotate(-45deg)';
+  } else {
+    s.forEach(function(x){x.style.transform='';x.style.opacity='';});
+  }
+});
+
+/* ── FILTER ── */
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    this.classList.add('active');
+    var f = this.dataset.filter;
+    document.querySelectorAll('.product-detail').forEach(function(item){
+      item.style.display = (f==='all' || item.dataset.cat===f) ? 'grid' : 'none';
+    });
+    document.querySelectorAll('.cat-header').forEach(function(hdr){
+      if(f==='all'){hdr.style.display='flex';return;}
+      hdr.style.display = hdr.id===f ? 'flex' : 'none';
+    });
+    // Re-trigger reveals on newly shown items
+    document.querySelectorAll('.product-detail[style*="grid"], .cat-header[style*="flex"]').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight){el.classList.add('visible');}
+    });
+  });
+});
+
+/* ── SCROLL REVEAL — same logic as about.html ── */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(function(){
+    els.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0){el.classList.add('visible');}
+    });
+  },80);
+})();
+
+/* ── CART BADGE (reads from localStorage if shop.html sets it) ── */
+function updateCartBadge(){
+  try{
+    var c = JSON.parse(localStorage.getItem('sampeace_cart')||'[]');
+    document.querySelectorAll('#cartCount').forEach(function(el){el.textContent=c.length;});
+  }catch(e){}
+}
+updateCartBadge();
+window.addEventListener('storage', updateCartBadge);
+</script>
+</body>
+</html>

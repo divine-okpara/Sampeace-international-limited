@@ -1,0 +1,21 @@
+<svg width="100%" viewBox="0 0 680 220" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Sampeace International Limited wordmark logo</title>
+  <desc style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Clean wordmark logo with swoosh accent and subtext below</desc>
+
+  <defs>
+    
+  <mask id="imagine-text-gaps-yt6krc" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="680" height="220" fill="white"/><rect x="76" y="47.265625" width="363.7542419433594" height="85.60128784179688" fill="black" rx="2"/><rect x="79" y="160.91091918945312" width="281.10223388671875" height="19.111350059509277" fill="black" rx="2"/></mask></defs>
+
+  <!-- Main wordmark -->
+  <text x="80" y="115" font-family="'Bitter', Georgia, serif" font-weight="700" font-size="72" fill="#1B1B1B" letter-spacing="-1" style="fill:rgb(27, 27, 27);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Bitter, Georgia, serif;font-size:72px;font-weight:700;text-anchor:start;dominant-baseline:auto">sampeace</text>
+
+  <!-- Swoosh arc -->
+  <path d="M82,128 Q300,165 568,122" fill="none" stroke="#C0272D" stroke-width="5" stroke-linecap="round" mask="url(#imagine-text-gaps-yt6krc)" style="fill:none;stroke:rgb(192, 39, 45);color:rgb(255, 255, 255);stroke-width:5px;stroke-linecap:round;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Arrow tip -->
+  <path d="M556,116 L570,122 L560,132" fill="none" stroke="#C0272D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="fill:none;stroke:rgb(192, 39, 45);color:rgb(255, 255, 255);stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Subtext — pushed down well below the swoosh -->
+  <text x="83" y="175" font-family="'Bitter', Georgia, sans-serif" font-weight="400" font-size="13" fill="#888888" letter-spacing="5" style="fill:rgb(136, 136, 136);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Bitter, Georgia, sans-serif;font-size:13px;font-weight:400;text-anchor:start;dominant-baseline:auto">INTERNATIONAL LIMITED</text>
+
+</svg>

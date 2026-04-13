@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Sampeace International Limited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C0111F;--red-dark:#930D18;--black:#0D0D0D;--steel:#1C1C1C;--iron:#4A4A4A;--smoke:#8A8A8A;--silver:#C8C8C8;--offwhite:#F5F4F2;--white:#FFFFFF;--green:#25D366;--green-dark:#1EB659}
+body{font-family:'Barlow',sans-serif;background:var(--offwhite);color:var(--black)}
+a{text-decoration:none;color:inherit}ul{list-style:none}img{display:block;max-width:100%}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger>*{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.stagger.visible>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.0s}
+.stagger.visible>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.1s}
+.stagger.visible>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.2s}
+.stagger.visible>*:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.3s}
+.stagger.visible>*:nth-child(5){opacity:1;transform:translateY(0);transition-delay:.4s}
+.stagger.visible>*:nth-child(6){opacity:1;transform:translateY(0);transition-delay:.5s}
+
+/* ── PROGRESS BAR ── */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:9999;transition:width .1s linear;pointer-events:none}
+
+/* ── TOP BAR ── */
+.top-bar{background:var(--black);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:12.5px;letter-spacing:.06em;color:var(--silver)}
+.top-bar__left{display:flex;align-items:center;gap:6px}
+.top-bar__left svg{color:var(--red);flex-shrink:0}
+.top-bar__left a{color:var(--white);font-weight:600;transition:color .2s}
+.top-bar__left a:hover{color:var(--red)}
+.top-bar__right{display:flex;align-items:center;gap:28px}
+.top-bar__right a{color:var(--silver);display:flex;align-items:center;gap:6px;transition:color .2s;font-size:12px}
+.top-bar__right a:hover{color:var(--white)}
+.top-bar__right a svg{width:15px;height:15px}
+
+/* ── NAV ── */
+.site-header{position:sticky;top:0;z-index:1000}
+.main-nav{background:var(--white);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:3px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.08);transition:transform .3s ease}
+.nav-logo__text{display:flex;flex-direction:column;line-height:1.1}
+.nav-logo__name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.04em;color:var(--black);text-transform:uppercase}
+.nav-logo__name span{color:var(--red)}
+.nav-logo__sub{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);font-weight:500}
+.nav-links{display:flex;align-items:center;height:100%}
+.nav-links>li{position:relative;height:100%;display:flex;align-items:center}
+.nav-links>li>a{display:flex;align-items:center;gap:5px;padding:0 18px;height:100%;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);transition:color .2s;white-space:nowrap;position:relative}
+.nav-links>li>a:hover,.nav-links>li:hover>a{color:var(--red)}
+.chevron{width:10px;height:10px;transition:transform .25s;opacity:.5}
+.nav-links>li:hover>a .chevron{transform:rotate(180deg);opacity:1}
+.nav-links>li>a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform .25s ease}
+.nav-links>li>a:hover::after,.nav-links>li:hover>a::after,.active-link::after{transform:scaleX(1)!important}
+.simple-menu{position:absolute;top:100%;left:0;background:var(--white);min-width:220px;box-shadow:0 12px 48px rgba(0,0,0,.12);border-top:3px solid var(--red);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;transform:translateY(8px);pointer-events:none}
+.nav-links>li:hover .simple-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.simple-menu li a{display:block;padding:12px 20px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid #F5F5F5;transition:background .15s,color .15s}
+.simple-menu li:last-child a{border-bottom:none}
+.simple-menu li a:hover{background:var(--offwhite);color:var(--red)}
+.mega-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(8px);background:var(--white);min-width:700px;box-shadow:0 12px 48px rgba(0,0,0,.14);border-top:3px solid var(--red);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.nav-links>li:hover .mega-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.mega-menu__inner{display:grid;grid-template-columns:repeat(3,1fr)}
+.mega-col{padding:24px;border-right:1px solid #F0F0F0}
+.mega-col:last-child{border-right:none}
+.mega-col__title{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #EFEFEF}
+.mega-col ul{display:flex;flex-direction:column;gap:2px}
+.mega-col ul li a{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:4px;transition:background .15s}
+.mega-col ul li a:hover{background:var(--offwhite)}
+.mega-link__icon{width:30px;height:30px;background:#F2F2F2;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mega-col ul li a:hover .mega-link__icon{background:#FFECEE}
+.mega-link__icon svg{width:14px;height:14px;color:var(--iron)}
+.mega-col ul li a:hover .mega-link__icon svg{color:var(--red)}
+.mega-link__text{display:flex;flex-direction:column}
+.mega-link__name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--steel);line-height:1.2}
+.mega-col ul li a:hover .mega-link__name{color:var(--red)}
+.mega-link__desc{font-size:11px;color:var(--smoke);line-height:1.3}
+.mega-promo{grid-column:span 3;background:var(--black);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.mega-promo__text{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--silver)}
+.mega-promo__text span{color:var(--red)}
+.mega-promo__cta{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--red);padding:8px 20px;border-radius:2px;transition:background .2s}
+.mega-promo__cta:hover{background:var(--red-dark)}
+/* NAV CTA → WhatsApp */
+.nav-cta{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:var(--white)!important;padding:10px 22px;border-radius:2px;margin-left:12px;transition:background .2s!important;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:8px}
+.nav-cta:hover{background:var(--red-dark)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--steel);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;flex-direction:column;background:var(--white);border-top:3px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{display:block;padding:15px 24px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid #F0F0F0}
+.mobile-menu a:hover{color:var(--red);background:var(--offwhite)}
+.mobile-menu .mobile-cta{margin:16px;text-align:center;background:var(--red);color:var(--white);border-radius:2px;border-bottom:none}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--black);padding:100px 40px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:600px;height:600px;background:radial-gradient(circle,rgba(192,17,31,.18) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+.page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(192,17,31,.5),transparent)}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+.page-hero-inner{max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:24px;animation:fadeDown .6s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.breadcrumb a{color:rgba(255,255,255,.35);transition:color .2s}
+.breadcrumb a:hover{color:var(--red)}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(56px,9vw,110px);font-weight:900;text-transform:uppercase;color:var(--white);line-height:.88;letter-spacing:-.02em;animation:heroUp .8s cubic-bezier(.22,1,.36,1) .1s both}
+@keyframes heroUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.page-hero h1 em{font-style:normal;color:var(--red)}
+.page-hero p{font-size:16px;color:rgba(255,255,255,.5);line-height:1.7;font-weight:300;margin-top:24px;max-width:540px;animation:heroUp .8s cubic-bezier(.22,1,.36,1) .25s both}
+
+/* ── CONTACT BODY ── */
+.contact-body{max-width:1280px;margin:0 auto;padding:80px 40px 100px;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:start}
+
+/* ── FORM PANEL ── */
+.form-panel{background:var(--white);padding:48px;box-shadow:0 4px 40px rgba(0,0,0,.06)}
+.fp-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.fp-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,3vw,36px);font-weight:900;text-transform:uppercase;color:var(--black);line-height:.92;margin-bottom:10px}
+.fp-sub{font-size:14px;color:var(--smoke);line-height:1.65;margin-bottom:36px}
+.form-group{margin-bottom:20px;position:relative}
+.form-group label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--iron);margin-bottom:8px;transition:color .2s}
+.form-group:focus-within label{color:var(--red)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:13px 16px;border:1.5px solid #E0E0E0;background:var(--offwhite);font-family:'Barlow',sans-serif;font-size:14px;color:var(--black);outline:none;transition:border-color .2s,background .2s,box-shadow .2s;border-radius:2px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red);background:var(--white);box-shadow:0 0 0 3px rgba(192,17,31,.06)}
+.form-group textarea{resize:vertical;min-height:130px}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8A8A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-note{font-size:11px;color:var(--smoke);margin-top:6px;line-height:1.5}
+.form-submit-area{margin-top:32px;display:flex;flex-direction:column;gap:12px}
+.btn-wa-submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:var(--green);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:18px 24px;border:none;border-radius:2px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;position:relative;overflow:hidden}
+.btn-wa-submit::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .2s}
+.btn-wa-submit:hover{background:var(--green-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-wa-submit:active{transform:translateY(0)}
+.btn-wa-submit svg{width:22px;height:22px;flex-shrink:0}
+.form-disclaimer{font-size:11px;color:#aaa;text-align:center;line-height:1.6}
+.form-disclaimer a{color:var(--red)}
+
+/* ── INPUT FIELD ANIMATIONS ── */
+.input-field-wrap{position:relative}
+.input-field-wrap input,.input-field-wrap select,.input-field-wrap textarea{transition:border-color .2s,background .2s,box-shadow .2s,padding-left .2s}
+.input-field-wrap input:focus,.input-field-wrap select:focus,.input-field-wrap textarea:focus{padding-left:20px}
+
+/* ── INFO SIDEBAR ── */
+.info-sidebar{display:flex;flex-direction:column;gap:2px}
+.info-card{background:var(--white);padding:32px;box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.ic-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.contact-item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #F0F0F0;transition:background .2s;border-radius:4px}
+.contact-item:last-child{border-bottom:none}
+.ci-icon-box{width:42px;height:42px;background:var(--offwhite);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.contact-item:hover .ci-icon-box{background:#FFE8E9}
+.ci-icon-box svg{width:16px;height:16px;color:var(--red)}
+.ci-type{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);margin-bottom:4px}
+.ci-value{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--black)}
+.ci-value a{color:var(--black);transition:color .2s}
+.ci-value a:hover{color:var(--red)}
+.ci-note{font-size:11px;color:var(--smoke);margin-top:3px}
+
+/* WhatsApp card */
+.wa-card{background:var(--green);padding:36px;position:relative;overflow:hidden}
+.wa-card::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,.08);border-radius:50%}
+.wa-card::after{content:'';position:absolute;bottom:-24px;left:-24px;width:100px;height:100px;background:rgba(255,255,255,.05);border-radius:50%}
+.wac-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px;position:relative;z-index:1}
+.wac-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;text-transform:uppercase;color:var(--white);line-height:1.05;margin-bottom:14px;position:relative;z-index:1}
+.wac-body{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;margin-bottom:24px;position:relative;z-index:1}
+.wac-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--white);color:var(--green);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;border-radius:2px;transition:background .2s,transform .15s;position:relative;z-index:1}
+.wac-btn:hover{background:var(--offwhite);transform:translateY(-1px)}
+.wac-btn svg{width:18px;height:18px;flex-shrink:0}
+
+/* Hours card */
+.hours-card{background:var(--black);padding:32px}
+.hc-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);transition:background .2s}
+.hours-row:last-child{border-bottom:none}
+.hr-day{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.hr-time{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--white)}
+.hr-closed{color:rgba(255,255,255,.2)!important}
+
+/* Promise card */
+.promise-card{background:var(--red);padding:28px 32px;display:flex;align-items:center;gap:16px;transition:background .2s}
+.promise-card:hover{background:var(--red-dark)}
+.pc-icon{width:44px;height:44px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pc-icon svg{width:20px;height:20px;color:var(--white)}
+.pc-text strong{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--white);display:block;margin-bottom:4px}
+.pc-text span{font-size:12px;color:rgba(255,255,255,.7);line-height:1.55}
+
+/* ── FAQ ── */
+.faq-section{max-width:1280px;margin:0 auto;padding:0 40px 88px}
+.faq-hdr{border-bottom:3px solid var(--black);padding-bottom:20px;margin-bottom:2px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.fq-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.fq-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,3.5vw,40px);font-weight:900;text-transform:uppercase;color:var(--black);line-height:.95}
+.faq-num{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:#EBEBEB;line-height:1;flex-shrink:0}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px}
+.faq-item{background:var(--white);padding:32px;transition:background .2s,transform .25s;position:relative;overflow:hidden}
+.faq-item::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transition:transform .3s ease;transform-origin:bottom}
+.faq-item:hover{background:#FDFCFB;transform:translateX(2px)}
+.faq-item:hover::before{transform:scaleY(1)}
+.fi-q{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;text-transform:uppercase;color:var(--black);margin-bottom:12px;line-height:1.1}
+.fi-a{font-size:13px;color:var(--iron);line-height:1.75;font-weight:300}
+.fi-a a{color:var(--red)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:32px;right:32px;background:var(--black);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.08em;padding:16px 24px;border-radius:2px;z-index:9999;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;gap:12px;max-width:380px;border-left:3px solid var(--green)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast svg{color:var(--green);flex-shrink:0;width:18px;height:18px}
+
+/* ── FOOTER ── */
+.footer{background:#080808;padding:72px 40px 0}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-brand__name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:var(--white);letter-spacing:.04em;margin-bottom:4px}
+.footer-brand__name span{color:var(--red)}
+.footer-brand__sub{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:18px}
+.footer-brand__desc{font-size:13px;color:#666;line-height:1.7;max-width:280px;margin-bottom:24px}
+.footer-social{display:flex;gap:10px}
+.footer-social a{width:36px;height:36px;background:#1C1C1C;border-radius:4px;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.footer-social a:hover{background:var(--red);transform:translateY(-2px)}
+.footer-social svg{width:15px;height:15px;color:var(--silver)}
+.footer-col__title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--smoke);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #1E1E1E}
+.footer-links{display:flex;flex-direction:column;gap:9px}
+.footer-links a{font-size:13px;color:#666;transition:color .2s,padding-left .2s}
+.footer-links a:hover{color:var(--white);padding-left:4px}
+.footer-contact-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.footer-contact-item svg{width:14px;height:14px;color:var(--red);flex-shrink:0;margin-top:2px}
+.footer-contact-item span{font-size:13px;color:#666;line-height:1.5}
+.footer-contact-item a{color:#999;transition:color .2s}
+.footer-contact-item a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.footer-bottom p{font-size:12px;color:#444}
+.footer-bottom span{color:var(--red)}
+
+@media(max-width:1024px){
+  .contact-body{grid-template-columns:1fr;padding-bottom:60px}
+  .faq-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .top-bar{padding:0 20px}.top-bar__right .hide-mobile{display:none}
+  .main-nav{padding:0 20px}.nav-links,.nav-cta{display:none}.hamburger{display:flex}
+  .page-hero,.contact-body,.faq-section{padding-left:20px;padding-right:20px}
+  .form-panel{padding:28px 20px}
+  .form-row{grid-template-columns:1fr}
+  .faq-num{display:none}
+  .footer{padding:60px 20px 0}.footer-grid{grid-template-columns:1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Opening WhatsApp...</span>
+</div>
+
+<header class="site-header">
+  <div class="top-bar">
+    <div class="top-bar__left">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Let's talk! &nbsp;<a href="https://wa.me/2349019733420" target="_blank">+234 9019733420</a>
+    </div>
+    <div class="top-bar__right">
+      <a href="shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Shop</a>
+    </div>
+  </div>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html"><div class="nav-logo__text"><span class="nav-logo__name">Sam<span>peace</span></span><span class="nav-logo__sub">International Limited</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <ul class="simple-menu"><li><a href="about.html">Our Story</a></li><li><a href="about.html#mission">Mission &amp; Vision</a></li><li><a href="about.html#team">Our Team</a></li></ul>
+      </li>
+      <li><a href="products.html">Products <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="mega-menu"><div class="mega-menu__inner">
+          <div class="mega-col"><div class="mega-col__title">Filling Lines</div><ul>
+            <li><a href="products.html#liquid-packaging"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2h8l2 4H6L8 2z"/><rect x="4" y="6" width="16" height="16" rx="1"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Liquid Packaging</span><span class="mega-link__desc">Auto liquid filler</span></span></a></li>
+            <li><a href="products.html#bottle-filling"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6v4H9zM7 6h10l1 16H6L7 6z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Wash-Fill-Cap Line</span></span></a></li>
+            <li><a href="products.html#carbonated"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Carbonated Drinks</span></span></a></li>
+          </ul></div>
+          <div class="mega-col"><div class="mega-col__title">Specialised</div><ul>
+            <li><a href="products.html#5gallon"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/></svg></span><span class="mega-link__text"><span class="mega-link__name">5 Gallon Machine</span></span></a></li>
+            <li><a href="products.html#monoblock"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Monoblock Machine</span></span></a></li>
+            <li><a href="products.html#blowmoulding"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg></span><span class="mega-link__text"><span class="mega-link__name">PET Blow Moulding</span></span></a></li>
+          </ul></div>
+          <div class="mega-col"><div class="mega-col__title">Packaging</div><ul>
+            <li><a href="products.html#purewater"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l-7 9h14L12 2z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Pure Water Line</span></span></a></li>
+            <li><a href="products.html#sleeve-wrapper"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Sleeve Wrapper</span></span></a></li>
+            <li><a href="products.html#shrink-packing"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Shrink Packing</span></span></a></li>
+          </ul></div>
+          <div class="mega-promo"><span class="mega-promo__text">Need a <span>custom quote</span> for your line?</span><a href="contact.html" class="mega-promo__cta">Request a Quote &rarr;</a></div>
+        </div></div>
+      </li>
+      <li><a href="partners.html">Partners</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="contact.html" class="active-link">Contact</a></li>
+    </ul>
+    <!-- GET A QUOTE → WhatsApp (FIXED) -->
+    <a href="https://wa.me/2349019733420?text=Hello%20Sampeace%2C%20I%20would%20like%20to%20get%20a%20quote%20for%20your%20machinery." target="_blank" rel="noopener" class="nav-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Get a Quote
+    </a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="partners.html">Partners</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a>
+    <a href="https://wa.me/2349019733420?text=Hello%20Sampeace%2C%20I%20would%20like%20to%20get%20a%20quote." target="_blank" class="mobile-cta">Get a Quote &rarr;</a>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a>&nbsp;/&nbsp;<span style="color:rgba(255,255,255,.55)">Contact</span></div>
+    <h1>Get In <em>Touch</em></h1>
+    <p>Fill in the form below and your message goes directly to our WhatsApp. We respond to every genuine enquiry within 24 hours, Monday to Saturday.</p>
+  </div>
+</section>
+
+<div class="contact-body">
+  <!-- LEFT: FORM -->
+  <div class="form-panel reveal-left">
+    <div class="fp-label">Send Us a Message</div>
+    <div class="fp-title">Request a Quote or Ask Us Anything</div>
+    <p class="fp-sub">Complete the form below. When you click <strong>Send via WhatsApp</strong>, your details are formatted into a message and sent directly to our team on +234 901 973 3420.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">First Name *</label>
+        <input type="text" id="fname" placeholder="e.g. Emeka" autocomplete="given-name">
+      </div>
+      <div class="form-group">
+        <label for="lname">Last Name *</label>
+        <input type="text" id="lname" placeholder="e.g. Okafor" autocomplete="family-name">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Phone / WhatsApp Number *</label>
+        <input type="tel" id="phone" placeholder="+234 801 234 5678" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@company.com" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="company">Company / Business Name</label>
+      <input type="text" id="company" placeholder="e.g. Okafor Beverages Ltd.">
+    </div>
+
+    <div class="form-group">
+      <label for="machine">Machine of Interest</label>
+      <select id="machine">
+        <option value="">— Select a machine (optional) —</option>
+        <option>Automatic Liquid Packaging Machine</option>
+        <option>Bottle Washing, Filling &amp; Capping Line</option>
+        <option>Carbonated Drink Filling &amp; Capping Machine</option>
+        <option>5 Gallon Bottle Wash-Fill-Cap Machine</option>
+        <option>Monoblock Washing, Filling &amp; Capping Machine</option>
+        <option>PET Bottle Stretch Blow Moulding Machine</option>
+        <option>Pure Water Production Line</option>
+        <option>Sleeve Wrapper Shrink Tunnel</option>
+        <option>Thermal Shrink Packing Machine</option>
+        <option>Multiple Machines / Full Plant Setup</option>
+        <option>Not Sure Yet — Need Advice</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="capacity">Target Production Capacity</label>
+      <select id="capacity">
+        <option value="">— Select output range (optional) —</option>
+        <option>Under 1,000 units/hr (small scale)</option>
+        <option>1,000 – 5,000 units/hr (medium scale)</option>
+        <option>5,000 – 10,000 units/hr (large scale)</option>
+        <option>Over 10,000 units/hr (industrial)</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Your Message *</label>
+      <textarea id="message" placeholder="Tell us about your plant, what you need, or any questions you have..."></textarea>
+      <div class="form-note">Be as specific as possible — production volume, liquid type, bottle size, and timeline help us give you the most accurate quote.</div>
+    </div>
+
+    <div class="form-submit-area">
+      <button class="btn-wa-submit" id="sendWaBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Send via WhatsApp
+      </button>
+      <p class="form-disclaimer">By submitting you agree to be contacted by Sampeace International via WhatsApp regarding your enquiry. We never share your details with third parties.</p>
+    </div>
+  </div>
+
+  <!-- RIGHT: SIDEBAR -->
+  <div class="info-sidebar reveal-right" style="transition-delay:.1s">
+    <div class="info-card">
+      <div class="ic-label">Direct Contact</div>
+      <div class="contact-item">
+        <div class="ci-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="ci-content"><div class="ci-type">Phone &amp; WhatsApp</div><div class="ci-value"><a href="tel:+2349019733420">+234 901 973 3420</a></div><div class="ci-note">Call or message any time during business hours</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="ci-content"><div class="ci-type">Email</div><div class="ci-value"><a href="mailto:info@sampeaceltd.com">info@sampeaceltd.com</a></div><div class="ci-note">For detailed technical enquiries and documents</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="ci-content"><div class="ci-type">Location</div><div class="ci-value">Lagos, Nigeria</div><div class="ci-note">Serving clients across Nigeria &amp; West Africa</div></div>
+      </div>
+    </div>
+
+    <div class="wa-card">
+      <div class="wac-eyebrow">Fastest Response</div>
+      <div class="wac-title">Chat Us Directly on WhatsApp</div>
+      <p class="wac-body">Skip the form entirely. Tap below to open a WhatsApp chat with our team right now. We're available Monday to Saturday, 8am–6pm WAT.</p>
+      <a href="https://wa.me/2349019733420?text=Hello%20Sampeace%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20machinery." target="_blank" class="wac-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Open WhatsApp Now
+      </a>
+    </div>
+
+    <div class="hours-card">
+      <div class="hc-label">Business Hours (WAT)</div>
+      <div class="hours-row"><span class="hr-day">Monday – Friday</span><span class="hr-time">8:00 AM – 6:00 PM</span></div>
+      <div class="hours-row"><span class="hr-day">Saturday</span><span class="hr-time">9:00 AM – 3:00 PM</span></div>
+      <div class="hours-row"><span class="hr-day">Sunday</span><span class="hr-time hr-closed">Closed</span></div>
+    </div>
+
+    <div class="promise-card">
+      <div class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="pc-text"><strong>24-Hour Response Guarantee</strong><span>Every genuine enquiry gets a personalised response from our team within 24 business hours — no automated replies.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-hdr reveal">
+    <div><div class="fq-eyebrow">Common Questions</div><div class="fq-title">Frequently Asked</div></div>
+    <div class="faq-num">06</div>
+  </div>
+  <div class="faq-grid stagger">
+    <div class="faq-item"><div class="fi-q">Do you have machines available in stock in Lagos?</div><div class="fi-a">Some machines are available for immediate delivery from our Lagos warehouse. Others are sourced directly from our Dingli factory in China and have a lead time of 4–8 weeks depending on the model and specification. Contact us and we'll confirm availability for your exact requirement.</div></div>
+    <div class="faq-item"><div class="fi-q">Do you offer installation and commissioning?</div><div class="fi-a">Yes. Every machine we supply includes professional installation and commissioning by our certified technical team. We also provide operator training to ensure your staff can run the equipment confidently from day one.</div></div>
+    <div class="faq-item"><div class="fi-q">Are your machines NAFDAC compliant?</div><div class="fi-a">All machines in our catalogue are built with food-grade SS 304/316 stainless steel and are designed to meet NAFDAC requirements for water and beverage production. Our Pure Water Production Line is particularly popular with NAFDAC-registered sachet water producers.</div></div>
+    <div class="faq-item"><div class="fi-q">How do I pay — do you offer payment plans?</div><div class="fi-a">We accept bank transfers and provide proforma invoices for all orders. Payment terms vary by machine value and client relationship. Contact us directly to discuss instalment options, as we assess each request on a case-by-case basis.</div></div>
+    <div class="faq-item"><div class="fi-q">What warranty do the machines carry?</div><div class="fi-a">All Dingli machines come with a standard 12-month warranty covering manufacturing defects and mechanical faults. Genuine spare parts are available directly through Sampeace, with most common parts held in Lagos for fast turnaround.</div></div>
+    <div class="faq-item"><div class="fi-q">Can you help me choose the right machine for my plant?</div><div class="fi-a">Absolutely. Our team will ask about your production target, liquid type, container size, and plant layout — then recommend the right configuration. Send us a WhatsApp message or fill in the form above and we'll guide you at no cost.</div></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand__name">Sam<span>peace</span></div>
+        <div class="footer-brand__sub">International Limited</div>
+        <p class="footer-brand__desc">Nigeria's trusted supplier of industrial bottling, filling, and packaging machinery. Serving clients across West Africa since 2009.</p>
+        <div class="footer-social">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://wa.me/2349019733420"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div><div class="footer-col__title">Products</div><div class="footer-links">
+        <a href="products.html#liquid-packaging">Liquid Packaging Machine</a>
+        <a href="products.html#bottle-filling">Wash-Fill-Cap Line</a>
+        <a href="products.html#carbonated">Carbonated Drink Machine</a>
+        <a href="products.html#5gallon">5 Gallon Machine</a>
+        <a href="products.html#monoblock">Monoblock Machine</a>
+        <a href="products.html#purewater">Pure Water Line</a>
+      </div></div>
+      <div><div class="footer-col__title">Company</div><div class="footer-links">
+        <a href="about.html">Our Story</a>
+        <a href="about.html#mission">Mission &amp; Vision</a>
+        <a href="about.html#team">Our Team</a>
+        <a href="partners.html">Our Partners</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+      </div></div>
+      <div><div class="footer-col__title">Contact Us</div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12 12 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45 12 12 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+2349019733420">+234 9019733420</a></span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lagos, Nigeria</span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span><a href="mailto:info@sampeaceltd.com">info@sampeaceltd.com</a></span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Sampeace International Limited</span>. All rights reserved.</p>
+      <p style="font-size:11px;color:#333;">Bottling &amp; Packaging Machinery &middot; Lagos, Nigeria</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── HAMBURGER ──
+var hamburger = document.getElementById('hamburger');
+var mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', function(){
+  mobileMenu.classList.toggle('open');
+  var s = hamburger.querySelectorAll('span');
+  if(mobileMenu.classList.contains('open')){
+    s[0].style.transform='translateY(7px) rotate(45deg)';
+    s[1].style.opacity='0';
+    s[2].style.transform='translateY(-7px) rotate(-45deg)';
+  } else {
+    s.forEach(function(x){x.style.transform='';x.style.opacity='';});
+  }
+});
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', function(){
+  var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}, {passive:true});
+
+// ── SCROLL ANIMATIONS ──
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(function(el){ io.observe(el); });
+
+// ── NAV HIDE ON SCROLL DOWN ──
+var lastScroll = 0;
+var mainNav = document.getElementById('mainNav');
+window.addEventListener('scroll', function(){
+  var curr = window.scrollY;
+  if(curr > 300){
+    mainNav.style.transform = curr > lastScroll ? 'translateY(-100%)' : 'translateY(0)';
+  } else {
+    mainNav.style.transform = 'translateY(0)';
+  }
+  lastScroll = curr;
+}, {passive:true});
+
+// ── TOAST ──
+function showToast(msg){
+  var t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3200);
+}
+
+// ── FORM SUBMIT ──
+document.getElementById('sendWaBtn').addEventListener('click', function(){
+  var fname   = document.getElementById('fname').value.trim();
+  var lname   = document.getElementById('lname').value.trim();
+  var phone   = document.getElementById('phone').value.trim();
+  var email   = document.getElementById('email').value.trim();
+  var company = document.getElementById('company').value.trim();
+  var machine = document.getElementById('machine').value;
+  var capacity= document.getElementById('capacity').value;
+  var message = document.getElementById('message').value.trim();
+
+  if(!fname || !lname || !phone || !message){
+    showToast('Please fill in your name, phone number, and message.');
+    return;
+  }
+
+  var lines = [];
+  lines.push('Hello Sampeace International,');
+  lines.push('');
+  lines.push('I would like to make an enquiry. Here are my details:');
+  lines.push('');
+  lines.push('Name: ' + fname + ' ' + lname);
+  lines.push('Phone: ' + phone);
+  if(email)    lines.push('Email: ' + email);
+  if(company)  lines.push('Company: ' + company);
+  if(machine)  lines.push('Machine of Interest: ' + machine);
+  if(capacity) lines.push('Target Capacity: ' + capacity);
+  lines.push('');
+  lines.push('Message:');
+  lines.push(message);
+  lines.push('');
+  lines.push('Please get back to me at your earliest convenience. Thank you.');
+
+  var url  = 'https://wa.me/2349019733420?text=' + encodeURIComponent(lines.join('\n'));
+  var link = document.createElement('a');
+  link.href = url; link.target = '_blank'; link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('Opening WhatsApp with your message...');
+});
+</script>
+</body>
+</html>

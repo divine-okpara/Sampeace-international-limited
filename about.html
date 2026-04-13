@@ -1,0 +1,778 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Sampeace International Limited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C0111F;--red-dark:#930D18;--black:#0D0D0D;--steel:#1C1C1C;--iron:#4A4A4A;--smoke:#8A8A8A;--silver:#C8C8C8;--offwhite:#F5F4F2;--white:#FFFFFF}
+body{font-family:'Barlow',sans-serif;background:var(--offwhite);color:var(--black)}
+a{text-decoration:none;color:inherit}ul{list-style:none}img{display:block;max-width:100%}
+
+/* ─── SCROLL ANIMATION SETUP ─── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.reveal--left{transform:translateX(-40px)}
+.reveal.reveal--right{transform:translateX(40px)}
+.reveal.reveal--scale{transform:scale(.96)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* ─── TOP BAR ─── */
+.top-bar{background:var(--black);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:12.5px;letter-spacing:.06em;color:var(--silver)}
+.top-bar__left{display:flex;align-items:center;gap:6px}
+.top-bar__left svg{color:var(--red);flex-shrink:0}
+.top-bar__left a{color:var(--white);font-weight:600;transition:color .2s}
+.top-bar__left a:hover{color:var(--red)}
+.top-bar__right{display:flex;align-items:center;gap:28px}
+.top-bar__right a{color:var(--silver);display:flex;align-items:center;gap:6px;transition:color .2s;font-size:12px}
+.top-bar__right a:hover{color:var(--white)}
+.top-bar__right a svg{width:15px;height:15px}
+
+/* ─── NAV ─── */
+.site-header{position:sticky;top:0;z-index:1000}
+.main-nav{background:var(--white);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:3px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-logo__text{display:flex;flex-direction:column;line-height:1.1}
+.nav-logo__name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;letter-spacing:.04em;color:var(--black);text-transform:uppercase}
+.nav-logo__name span{color:var(--red)}
+.nav-logo__sub{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);font-weight:500}
+.nav-links{display:flex;align-items:center;height:100%}
+.nav-links>li{position:relative;height:100%;display:flex;align-items:center}
+.nav-links>li>a{display:flex;align-items:center;gap:5px;padding:0 18px;height:100%;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);transition:color .2s;white-space:nowrap;position:relative}
+.nav-links>li>a:hover,.nav-links>li:hover>a{color:var(--red)}
+.chevron{width:10px;height:10px;transition:transform .25s;opacity:.5}
+.nav-links>li:hover>a .chevron{transform:rotate(180deg);opacity:1}
+.nav-links>li>a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform .25s ease}
+.nav-links>li>a:hover::after,.nav-links>li:hover>a::after,.active-link::after{transform:scaleX(1)!important}
+.simple-menu{position:absolute;top:100%;left:0;background:var(--white);min-width:220px;box-shadow:0 12px 48px rgba(0,0,0,.12);border-top:3px solid var(--red);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;transform:translateY(8px);pointer-events:none}
+.nav-links>li:hover .simple-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.simple-menu li a{display:block;padding:12px 20px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid #F5F5F5;transition:background .15s,color .15s}
+.simple-menu li:last-child a{border-bottom:none}
+.simple-menu li a:hover{background:var(--offwhite);color:var(--red)}
+.mega-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(8px);background:var(--white);min-width:700px;box-shadow:0 12px 48px rgba(0,0,0,.14);border-top:3px solid var(--red);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.nav-links>li:hover .mega-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.mega-menu__inner{display:grid;grid-template-columns:repeat(3,1fr)}
+.mega-col{padding:24px;border-right:1px solid #F0F0F0}
+.mega-col:last-child{border-right:none}
+.mega-col__title{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #EFEFEF}
+.mega-col ul{display:flex;flex-direction:column;gap:2px}
+.mega-col ul li a{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:4px;transition:background .15s}
+.mega-col ul li a:hover{background:var(--offwhite)}
+.mega-link__icon{width:30px;height:30px;background:#F2F2F2;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mega-col ul li a:hover .mega-link__icon{background:#FFECEE}
+.mega-link__icon svg{width:14px;height:14px;color:var(--iron)}
+.mega-col ul li a:hover .mega-link__icon svg{color:var(--red)}
+.mega-link__text{display:flex;flex-direction:column}
+.mega-link__name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--steel);line-height:1.2}
+.mega-col ul li a:hover .mega-link__name{color:var(--red)}
+.mega-link__desc{font-size:11px;color:var(--smoke);line-height:1.3}
+.mega-promo{grid-column:span 3;background:var(--black);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.mega-promo__text{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--silver)}
+.mega-promo__text span{color:var(--red)}
+.mega-promo__cta{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--red);padding:8px 20px;border-radius:2px;transition:background .2s}
+.mega-promo__cta:hover{background:var(--red-dark)}
+.nav-cta{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:var(--white)!important;padding:10px 22px;border-radius:2px;margin-left:12px;transition:background .2s!important;white-space:nowrap;flex-shrink:0}
+.nav-cta:hover{background:var(--red-dark)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--steel);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;flex-direction:column;background:var(--white);border-top:3px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{display:block;padding:15px 24px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid #F0F0F0}
+.mobile-menu a:hover{color:var(--red);background:var(--offwhite)}
+.mobile-menu .mobile-cta{margin:16px;text-align:center;background:var(--red);color:var(--white);border-radius:2px;border-bottom:none}
+
+/* ─── PAGE HERO ─── */
+.page-hero{background:var(--black);padding:80px 40px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(192,17,31,.18) 0%,transparent 70%)}
+/* animated ticker line across hero */
+.page-hero::after{content:'SAMPEACE INTERNATIONAL LIMITED · SINCE 2009 · LAGOS, NIGERIA · INDUSTRIAL MACHINERY · ';position:absolute;bottom:0;left:0;right:0;height:36px;background:var(--red);display:flex;align-items:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.6);overflow:hidden;white-space:nowrap}
+.page-hero-inner{max-width:1280px;margin:0 auto;position:relative;z-index:1;padding-bottom:16px}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.breadcrumb a{color:rgba(255,255,255,.35);transition:color .2s}
+.breadcrumb a:hover{color:var(--red)}
+.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,8vw,96px);font-weight:900;text-transform:uppercase;color:var(--white);line-height:.92;letter-spacing:-.01em}
+.page-hero h1 em{font-style:normal;color:var(--red)}
+.page-hero p{font-size:16px;color:rgba(255,255,255,.5);line-height:1.65;font-weight:300;margin-top:20px;max-width:560px}
+
+/* ─── HERO TICKER ─── */
+.ticker-wrap{position:absolute;bottom:0;left:0;right:0;height:36px;background:var(--red);overflow:hidden;display:flex;align-items:center}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:ticker 30s linear infinite}
+.ticker-track span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:0 40px}
+.ticker-track .dot{color:rgba(255,255,255,.3);padding:0}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTION UTILITY ─── */
+.section-inner{max-width:1280px;margin:0 auto;padding:0 40px}
+.section-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:3px solid var(--black);padding-bottom:20px;margin-bottom:2px}
+.sh-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.sh-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:900;text-transform:uppercase;color:var(--black);line-height:.95}
+.sh-num{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:#EBEBEB;line-height:1;flex-shrink:0}
+
+/* ─── OUR STORY ─── */
+.story-section{padding:80px 0}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:2px}
+.story-text{background:var(--white);padding:56px 52px}
+.story-text p{font-size:15px;color:var(--iron);line-height:1.85;font-weight:300;margin-bottom:20px}
+.story-text p:last-child{margin-bottom:0}
+.story-text strong{color:var(--black);font-weight:600}
+.story-visual{background:var(--black);padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.story-visual::before{content:'';position:absolute;bottom:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(192,17,31,.25) 0%,transparent 70%)}
+.story-big-year{font-family:'Barlow Condensed',sans-serif;font-size:120px;font-weight:900;color:rgba(255,255,255,.06);line-height:1;position:absolute;bottom:32px;right:32px}
+.story-stat-stack{display:flex;flex-direction:column;gap:32px;position:relative;z-index:1}
+.ss-num{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:var(--red);line-height:1}
+.ss-label{font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.ss-divider{width:40px;height:2px;background:rgba(255,255,255,.1)}
+
+/* ─── MISSION ─── */
+.mission-section{background:var(--offwhite);padding:80px 0;scroll-margin-top:120px}
+.mission-block{background:var(--white);margin-top:2px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mb-panel{padding:56px 52px}
+.mb-panel--dark{background:var(--black)}
+.mb-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.mb-heading{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,3.5vw,40px);font-weight:900;text-transform:uppercase;color:var(--black);line-height:.95;margin-bottom:20px}
+.mb-panel--dark .mb-heading{color:var(--white)}
+.mb-body{font-size:14px;color:var(--iron);line-height:1.8;font-weight:300}
+.mb-panel--dark .mb-body{color:rgba(255,255,255,.45)}
+.mb-quote{margin-top:28px;padding:20px 24px;border-left:3px solid var(--red);background:var(--offwhite)}
+.mb-quote p{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--black);line-height:1.3;text-transform:uppercase;letter-spacing:.01em}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.value-item{padding:16px;background:rgba(255,255,255,.06);border-left:2px solid var(--red)}
+.vi-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;color:var(--white);margin-bottom:6px}
+.vi-desc{font-size:12px;color:rgba(255,255,255,.38);line-height:1.55}
+
+/* ═══════════════════════════════════════════════
+   TEAM SECTION — CREATIVE NO-PHOTO VERSION
+═══════════════════════════════════════════════ */
+.team-section{padding:80px 0;scroll-margin-top:120px;background:var(--black);overflow:hidden;position:relative}
+
+/* giant faint watermark behind section */
+.team-section::before{
+  content:'TEAM';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(140px,22vw,320px);
+  font-weight:900;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.025);
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+  line-height:1;
+}
+
+/* override section header styles for dark bg */
+.team-section .section-hdr{border-bottom-color:rgba(255,255,255,.1)}
+.team-section .sh-title{color:var(--white)}
+.team-section .sh-num{color:rgba(255,255,255,.07)}
+.team-section .sh-eyebrow{color:var(--red)}
+
+/* intro line */
+.team-intro{max-width:640px;margin-top:20px}
+.team-intro p{font-size:14px;color:rgba(255,255,255,.38);line-height:1.8;font-weight:300}
+
+/* — ROLE CARDS LAYOUT — */
+.team-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px;position:relative;z-index:1}
+
+.role-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  padding:40px 36px 44px;
+  position:relative;
+  overflow:hidden;
+  transition:background .35s,border-color .35s;
+  cursor:default;
+}
+.role-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(192,17,31,.12) 0%,transparent 60%);
+  opacity:0;
+  transition:opacity .35s;
+}
+.role-card:hover{background:rgba(255,255,255,.07);border-color:rgba(192,17,31,.4)}
+.role-card:hover::before{opacity:1}
+
+/* large ordinal number */
+.role-card__num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:88px;
+  font-weight:900;
+  line-height:.85;
+  color:rgba(255,255,255,.05);
+  position:absolute;
+  top:16px;right:20px;
+  transition:color .35s;
+  user-select:none;
+}
+.role-card:hover .role-card__num{color:rgba(192,17,31,.15)}
+
+/* red accent top bar */
+.role-card__bar{
+  width:40px;height:3px;
+  background:var(--red);
+  margin-bottom:28px;
+  transition:width .4s cubic-bezier(.22,1,.36,1);
+}
+.role-card:hover .role-card__bar{width:100%}
+
+.role-card__dept{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:800;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:12px;
+}
+.role-card__title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(22px,2.5vw,30px);
+  font-weight:900;
+  text-transform:uppercase;
+  color:var(--white);
+  line-height:1;
+  margin-bottom:20px;
+}
+.role-card__desc{
+  font-size:13px;
+  color:rgba(255,255,255,.4);
+  line-height:1.75;
+  font-weight:300;
+}
+
+/* responsibility tags */
+.role-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.role-tag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 10px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.5);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.role-card:hover .role-tag{background:rgba(192,17,31,.15);border-color:rgba(192,17,31,.3);color:rgba(255,255,255,.7)}
+
+/* — MANIFESTO STRIP below cards — */
+.team-manifesto{
+  margin-top:2px;
+  background:var(--red);
+  padding:40px 52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  position:relative;
+  z-index:1;
+}
+.tm-quote{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(20px,3vw,32px);
+  font-weight:900;
+  text-transform:uppercase;
+  color:var(--white);
+  letter-spacing:.01em;
+  line-height:1.05;
+  max-width:600px;
+}
+.tm-quote em{font-style:normal;color:rgba(255,255,255,.55)}
+.tm-right{flex-shrink:0;text-align:right}
+.tm-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
+.tm-value{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:var(--white);line-height:1}
+.tm-unit{font-size:13px;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase}
+
+/* — PRINCIPLES ROW — */
+.team-principles{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+  margin-top:2px;
+  position:relative;z-index:1;
+}
+.tp-item{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  padding:28px 28px 32px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:background .3s;
+}
+.tp-item:hover{background:rgba(255,255,255,.06)}
+.tp-icon{
+  width:40px;height:40px;
+  background:rgba(192,17,31,.15);
+  border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.tp-icon svg{width:18px;height:18px;color:var(--red)}
+.tp-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;text-transform:uppercase;color:var(--white)}
+.tp-desc{font-size:12px;color:rgba(255,255,255,.35);line-height:1.6}
+
+/* ─── WHY STRIP ─── */
+.why-strip{background:var(--red);padding:72px 40px}
+.why-strip-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 3fr;gap:60px;align-items:center}
+.ws-left .ws-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px}
+.ws-left .ws-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4vw,40px);font-weight:900;text-transform:uppercase;color:var(--white);line-height:.95}
+.ws-pills{display:flex;gap:8px;flex-wrap:wrap}
+.ws-pill{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);padding:12px 18px}
+.ws-pill svg{width:16px;height:16px;color:var(--white);flex-shrink:0}
+.ws-pill span{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
+
+/* ─── CTA BANNER ─── */
+.cta-banner{background:var(--black);padding:72px 40px}
+.cta-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.cta-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:10px}
+.cta-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;text-transform:uppercase;color:var(--white);line-height:.95}
+.cta-title em{font-style:normal;color:var(--red)}
+.cta-btns{display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap}
+.btn-red{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:14px 26px;border-radius:2px;transition:background .2s}
+.btn-red:hover{background:var(--red-dark)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:14px 26px;border-radius:2px;border:2px solid rgba(255,255,255,.3);transition:all .2s}
+.btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
+
+/* ─── FOOTER ─── */
+.footer{background:#080808;padding:72px 40px 0}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-brand__name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:var(--white);letter-spacing:.04em;margin-bottom:4px}
+.footer-brand__name span{color:var(--red)}
+.footer-brand__sub{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:18px}
+.footer-brand__desc{font-size:13px;color:#666;line-height:1.7;max-width:280px;margin-bottom:24px}
+.footer-social{display:flex;gap:10px}
+.footer-social a{width:36px;height:36px;background:#1C1C1C;border-radius:4px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.footer-social a:hover{background:var(--red)}
+.footer-social svg{width:15px;height:15px;color:var(--silver)}
+.footer-col__title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--smoke);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #1E1E1E}
+.footer-links{display:flex;flex-direction:column;gap:9px}
+.footer-links a{font-size:13px;color:#666;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-contact-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.footer-contact-item svg{width:14px;height:14px;color:var(--red);flex-shrink:0;margin-top:2px}
+.footer-contact-item span{font-size:13px;color:#666;line-height:1.5}
+.footer-contact-item a{color:#999;transition:color .2s}
+.footer-contact-item a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.footer-bottom p{font-size:12px;color:#444}
+.footer-bottom span{color:var(--red)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .story-grid,.mission-block,.why-strip-inner{grid-template-columns:1fr}
+  .story-visual{padding:48px;min-height:280px}
+  .story-big-year{font-size:80px}
+  .team-roles{grid-template-columns:repeat(2,1fr)}
+  .team-principles{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .top-bar{padding:0 20px}.top-bar__right .hide-mobile{display:none}
+  .main-nav{padding:0 20px}.nav-links,.nav-cta{display:none}.hamburger{display:flex}
+  .page-hero,.section-inner,.why-strip,.cta-banner{padding-left:20px;padding-right:20px}
+  .story-section,.mission-section,.team-section,.why-strip,.cta-banner{padding-top:60px;padding-bottom:60px}
+  .story-text,.mb-panel{padding:36px 24px}
+  .sh-num{display:none}
+  .team-roles{grid-template-columns:1fr}
+  .team-principles{grid-template-columns:1fr 1fr}
+  .team-manifesto{flex-direction:column;align-items:flex-start;padding:32px 28px}
+  .values-grid{grid-template-columns:1fr}
+  .cta-inner{flex-direction:column;align-items:flex-start}
+  .footer{padding:60px 20px 0}.footer-grid{grid-template-columns:1fr;gap:32px}
+  .role-card{padding:32px 28px 36px}
+  .team-section::before{font-size:80px}
+}
+@media(max-width:480px){
+  .team-principles{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="top-bar">
+    <div class="top-bar__left">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Let's talk! &nbsp;<a href="https://wa.me/2349019733420" target="_blank">+234 9019733420</a>
+    </div>
+    <div class="top-bar__right">
+      <a href="shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Shop</a>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <a href="index.html"><div class="nav-logo__text"><span class="nav-logo__name">Sam<span>peace</span></span><span class="nav-logo__sub">International Limited</span></div></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active-link">About Us <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <ul class="simple-menu"><li><a href="about.html">Our Story</a></li><li><a href="about.html#mission">Mission &amp; Vision</a></li><li><a href="about.html#team">Our Team</a></li></ul>
+      </li>
+      <li><a href="products.html">Products <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="mega-menu"><div class="mega-menu__inner">
+          <div class="mega-col"><div class="mega-col__title">Filling Lines</div><ul>
+            <li><a href="products.html#liquid-packaging"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2h8l2 4H6L8 2z"/><rect x="4" y="6" width="16" height="16" rx="1"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Liquid Packaging</span><span class="mega-link__desc">Auto liquid filler</span></span></a></li>
+            <li><a href="products.html#bottle-filling"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6v4H9zM7 6h10l1 16H6L7 6z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Wash-Fill-Cap Line</span></span></a></li>
+            <li><a href="products.html#carbonated"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Carbonated Drinks</span></span></a></li>
+          </ul></div>
+          <div class="mega-col"><div class="mega-col__title">Specialised</div><ul>
+            <li><a href="products.html#5gallon"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/></svg></span><span class="mega-link__text"><span class="mega-link__name">5 Gallon Machine</span></span></a></li>
+            <li><a href="products.html#monoblock"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Monoblock Machine</span></span></a></li>
+            <li><a href="products.html#blowmoulding"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg></span><span class="mega-link__text"><span class="mega-link__name">PET Blow Moulding</span></span></a></li>
+          </ul></div>
+          <div class="mega-col"><div class="mega-col__title">Packaging</div><ul>
+            <li><a href="products.html#purewater"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l-7 9h14L12 2z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Pure Water Line</span></span></a></li>
+            <li><a href="products.html#sleeve-wrapper"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Sleeve Wrapper</span></span></a></li>
+            <li><a href="products.html#shrink-packing"><span class="mega-link__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="mega-link__text"><span class="mega-link__name">Shrink Packing</span></span></a></li>
+          </ul></div>
+          <div class="mega-promo"><span class="mega-promo__text">Need a <span>custom quote</span> for your line?</span><a href="contact.html" class="mega-promo__cta">Request a Quote &rarr;</a></div>
+        </div></div>
+      </li>
+      <li><a href="partners.html">Partners</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="partners.html">Partners</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a>
+    <a href="contact.html" class="mobile-cta">Get a Quote &rarr;</a>
+  </div>
+</header>
+
+<main>
+<!-- ── HERO ── -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb reveal"><a href="index.html">Home</a>&nbsp;/&nbsp;<span style="color:rgba(255,255,255,.55)">About Us</span></div>
+    <h1 class="reveal reveal-delay-1">About <em>Sampeace</em></h1>
+    <p class="reveal reveal-delay-2">From a single vision rooted in Lagos, we have grown into Nigeria's foremost industrial bottling and packaging machinery supplier — trusted by plants and producers across West Africa.</p>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Sampeace International Limited</span><span class="dot">·</span>
+      <span>Since 2009</span><span class="dot">·</span>
+      <span>Lagos, Nigeria</span><span class="dot">·</span>
+      <span>Industrial Bottling Machinery</span><span class="dot">·</span>
+      <span>9 Machine Categories</span><span class="dot">·</span>
+      <span>Dingli Certified Partner</span><span class="dot">·</span>
+      <span>NAFDAC Ready Equipment</span><span class="dot">·</span>
+      <!-- duplicate for seamless loop -->
+      <span>Sampeace International Limited</span><span class="dot">·</span>
+      <span>Since 2009</span><span class="dot">·</span>
+      <span>Lagos, Nigeria</span><span class="dot">·</span>
+      <span>Industrial Bottling Machinery</span><span class="dot">·</span>
+      <span>9 Machine Categories</span><span class="dot">·</span>
+      <span>Dingli Certified Partner</span><span class="dot">·</span>
+      <span>NAFDAC Ready Equipment</span><span class="dot">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUR STORY ── -->
+<section class="story-section" id="story">
+  <div class="section-inner">
+    <div class="section-hdr reveal">
+      <div><div class="sh-eyebrow">Section 01</div><div class="sh-title">Our Story</div></div>
+      <div class="sh-num">01</div>
+    </div>
+    <div class="story-grid">
+      <div class="story-text reveal reveal--left">
+        <p>Sampeace International Limited was founded in <strong>2009</strong> in Lagos, Nigeria, with a single clear purpose: to make world-class industrial bottling and packaging machinery accessible to Nigerian and West African producers — without the friction, uncertainty, and inflated costs that had long plagued machinery imports in the region.</p>
+        <p>Our founders recognised a glaring gap. Beverage and water plant operators across Nigeria were either purchasing inferior, unverifiable machinery from anonymous traders, or paying extraordinary premiums for machines with no reliable local support. Neither option served the market well, and neither helped Nigerian manufacturers compete.</p>
+        <p>So we built something different. We forged a <strong>direct, exclusive partnership</strong> with Dingli Machinery Co. Ltd. of Zhangjiagang, China — one of Asia's most respected bottling and packaging equipment manufacturers. This relationship gave Sampeace something rare in the Nigerian market: a single, verifiable, certified supply chain from factory floor to Nigerian plant floor.</p>
+        <p>Today, Sampeace supplies, installs, and supports a complete range of <strong>nine machine categories</strong> — from pure water sachet production lines to carbonated drink filling systems, PET blow moulding machines, and thermal shrink packing lines. Our clients span the full spectrum of Nigerian food and beverage production.</p>
+        <p>We do not trade in machinery. We invest in the success of every plant we equip. That distinction defines everything we do.</p>
+      </div>
+      <div class="story-visual reveal reveal--right">
+        <div class="story-stat-stack">
+          <div class="ss-item"><div class="ss-num">2009</div><div class="ss-label">Year Founded in Lagos</div></div>
+          <div class="ss-divider"></div>
+          <div class="ss-item"><div class="ss-num">9</div><div class="ss-label">Machine Categories</div></div>
+          <div class="ss-divider"></div>
+          <div class="ss-item"><div class="ss-num">1</div><div class="ss-label">World-Class Manufacturing Partner</div></div>
+          <div class="ss-divider"></div>
+          <div class="ss-item"><div class="ss-num">24h</div><div class="ss-label">Quote Response Time</div></div>
+        </div>
+        <div class="story-big-year">09</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISSION & VISION ── -->
+<section class="mission-section" id="mission">
+  <div class="section-inner">
+    <div class="section-hdr reveal">
+      <div><div class="sh-eyebrow">Section 02</div><div class="sh-title">Mission &amp; Vision</div></div>
+      <div class="sh-num">02</div>
+    </div>
+    <div class="mission-block">
+      <div class="mb-panel reveal reveal--left">
+        <div class="mb-label">Our Mission</div>
+        <div class="mb-heading">Empowering Nigerian Industry with Machinery That Actually Works</div>
+        <p class="mb-body">To supply, install, and support industrial-grade bottling and packaging machinery that enables Nigerian and West African manufacturers to produce at international quality standards — reliably, efficiently, and with a partner they can trust at every step.</p>
+        <p class="mb-body" style="margin-top:14px">We exist to eliminate the gap between what Nigerian producers deserve and what the market has traditionally offered. Every enquiry we receive is treated as an opportunity to strengthen a local business, create local jobs, and raise the standard of Nigerian-made products.</p>
+        <div class="mb-quote"><p>"We don't sell machines. We enable production."</p></div>
+      </div>
+      <div class="mb-panel mb-panel--dark reveal reveal--right">
+        <div class="mb-label">Our Vision</div>
+        <div class="mb-heading">To Be West Africa's Most Trusted Machinery Partner</div>
+        <p class="mb-body">To become the undisputed first choice for any Nigerian or West African business operator who needs industrial packaging machinery — recognised not just for the quality of our equipment, but for the depth of our support, the honesty of our pricing, and the long-term thinking behind every recommendation we make.</p>
+        <div class="values-grid">
+          <div class="value-item"><div class="vi-title">Integrity</div><div class="vi-desc">We say what we mean, price what we promise, and stand behind every machine we install.</div></div>
+          <div class="value-item"><div class="vi-title">Quality</div><div class="vi-desc">Only ISO-certified, food-grade machinery from our one verified partner — no shortcuts.</div></div>
+          <div class="value-item"><div class="vi-title">Partnership</div><div class="vi-desc">We build long-term relationships with clients, not transactional one-off sales.</div></div>
+          <div class="value-item"><div class="vi-title">Impact</div><div class="vi-desc">Every machine we supply strengthens Nigerian manufacturing and creates local livelihoods.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY CHOOSE US STRIP ── -->
+<div class="why-strip">
+  <div class="why-strip-inner">
+    <div class="reveal reveal--left">
+      <div class="ws-eyebrow">Why Choose Us</div>
+      <div class="ws-title">What Sets Sampeace Apart</div>
+    </div>
+    <div class="ws-pills reveal reveal-delay-2">
+      <div class="ws-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>ISO &amp; CE Certified Machines</span></div>
+      <div class="ws-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Direct Factory Partnership</span></div>
+      <div class="ws-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>NAFDAC Ready Equipment</span></div>
+      <div class="ws-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>24-Hour Quote Response</span></div>
+      <div class="ws-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lagos-Based, Nigeria-First</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     OUR TEAM — CREATIVE NO-PHOTO SECTION
+══════════════════════════════════════════ -->
+<section class="team-section" id="team">
+  <div class="section-inner">
+    <div class="section-hdr reveal">
+      <div>
+        <div class="sh-eyebrow">Section 03</div>
+        <div class="sh-title">The People Behind the Machines</div>
+      </div>
+      <div class="sh-num">03</div>
+    </div>
+
+    <div class="team-intro reveal reveal-delay-1">
+      <p>At Sampeace, we let our results speak. Our team combines decades of hands-on machinery experience, deep knowledge of Nigerian manufacturing, and an uncompromising commitment to client success — every function working in concert to keep your plant running.</p>
+    </div>
+
+    <!-- 3 role cards -->
+    <div class="team-roles">
+
+      <div class="role-card reveal reveal--left reveal-delay-1">
+        <div class="role-card__num">01</div>
+        <div class="role-card__bar"></div>
+        <div class="role-card__dept">Leadership</div>
+        <div class="role-card__title">Founder &amp;<br>Management</div>
+        <p class="role-card__desc">With over 15 years steering Sampeace from a bold idea to Nigeria's foremost bottling machinery supplier, our leadership team combines industry relationships, commercial vision, and a deep belief that Nigerian manufacturers deserve better — and delivers on that belief every day.</p>
+        <div class="role-tags">
+          <span class="role-tag">Strategic Direction</span>
+          <span class="role-tag">Client Relationships</span>
+          <span class="role-tag">Supplier Partnerships</span>
+          <span class="role-tag">Market Development</span>
+        </div>
+      </div>
+
+      <div class="role-card reveal reveal-delay-2">
+        <div class="role-card__num">02</div>
+        <div class="role-card__bar"></div>
+        <div class="role-card__dept">Engineering</div>
+        <div class="role-card__title">Technical &amp;<br>Installation</div>
+        <p class="role-card__desc">Certified directly by Dingli's factory engineering programme, our technical team handles every stage from pre-sale specification to on-site commissioning and operator training. When a machine goes in, it goes in right — and our engineers stay on call to keep it that way.</p>
+        <div class="role-tags">
+          <span class="role-tag">Machine Commissioning</span>
+          <span class="role-tag">Operator Training</span>
+          <span class="role-tag">After-Sales Support</span>
+          <span class="role-tag">Spare Parts</span>
+        </div>
+      </div>
+
+      <div class="role-card reveal reveal--right reveal-delay-3">
+        <div class="role-card__num">03</div>
+        <div class="role-card__bar"></div>
+        <div class="role-card__dept">Client Success</div>
+        <div class="role-card__title">Sales &amp;<br>Operations</div>
+        <p class="role-card__desc">Your first point of contact — and your last line of assurance. Our sales and operations team translates production targets and plant layouts into precise machine configurations, manages your order from factory to delivery, and remains reachable via WhatsApp and phone at every step.</p>
+        <div class="role-tags">
+          <span class="role-tag">Needs Assessment</span>
+          <span class="role-tag">Custom Quoting</span>
+          <span class="role-tag">Logistics Oversight</span>
+          <span class="role-tag">WhatsApp Support</span>
+        </div>
+      </div>
+
+    </div><!-- /team-roles -->
+
+    <!-- manifesto strip -->
+    <div class="team-manifesto reveal reveal--scale reveal-delay-1">
+      <div class="tm-quote">
+        Results, not resumes. <em>Our work is visible in every plant we've equipped across Nigeria.</em>
+      </div>
+      <div class="tm-right">
+        <div class="tm-label">Years in the field</div>
+        <div class="tm-value">15<span style="color:rgba(255,255,255,.35);font-size:32px">+</span></div>
+        <div class="tm-unit">Years of combined expertise</div>
+      </div>
+    </div>
+
+    <!-- 4 team principles -->
+    <div class="team-principles">
+      <div class="tp-item reveal reveal-delay-1">
+        <div class="tp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="tp-name">We Own the Outcome</div>
+        <p class="tp-desc">We don't hand over a machine and disappear. We stay accountable for every installation we complete, every operator we train, and every plant we put into production.</p>
+      </div>
+      <div class="tp-item reveal reveal-delay-2">
+        <div class="tp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="tp-name">We Respond Faster</div>
+        <p class="tp-desc">A 24-hour quote response is our commitment, not a target. Time is production capacity. We treat every enquiry with the urgency your business deserves.</p>
+      </div>
+      <div class="tp-item reveal reveal-delay-3">
+        <div class="tp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="tp-name">We Price Honestly</div>
+        <p class="tp-desc">No inflated margins hidden in technical jargon. Our pricing reflects the real cost of world-class machinery — transparent, fair, and backed by documentation you can verify.</p>
+      </div>
+      <div class="tp-item reveal reveal-delay-4">
+        <div class="tp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="tp-name">We Build Relationships</div>
+        <p class="tp-desc">Our longest client relationships span over a decade. We invest in understanding each business, so every recommendation we make grows with you — not just the first sale.</p>
+      </div>
+    </div><!-- /team-principles -->
+
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="reveal">
+      <div class="cta-eyebrow">Ready to equip your plant?</div>
+      <div class="cta-title">Talk to <em>Sampeace</em><br>Today</div>
+    </div>
+    <div class="cta-btns reveal reveal-delay-2">
+      <a href="shop.html" class="btn-red">Browse All Machines &rarr;</a>
+      <a href="contact.html" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand__name">Sam<span>peace</span></div>
+        <div class="footer-brand__sub">International Limited</div>
+        <p class="footer-brand__desc">Nigeria's trusted supplier of industrial bottling, filling, and packaging machinery. Serving clients across West Africa since 2009.</p>
+        <div class="footer-social">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://wa.me/2349019733420"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div><div class="footer-col__title">Products</div><div class="footer-links">
+        <a href="products.html#liquid-packaging">Liquid Packaging Machine</a>
+        <a href="products.html#bottle-filling">Wash-Fill-Cap Line</a>
+        <a href="products.html#carbonated">Carbonated Drink Machine</a>
+        <a href="products.html#5gallon">5 Gallon Machine</a>
+        <a href="products.html#monoblock">Monoblock Machine</a>
+        <a href="products.html#purewater">Pure Water Line</a>
+      </div></div>
+      <div><div class="footer-col__title">Company</div><div class="footer-links">
+        <a href="about.html">Our Story</a>
+        <a href="about.html#mission">Mission &amp; Vision</a>
+        <a href="about.html#team">Our Team</a>
+        <a href="partners.html">Our Partners</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+      </div></div>
+      <div><div class="footer-col__title">Contact Us</div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12 12 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.31 6.31l1.62-1.62a2 2 0 0 1 2.11-.45 12 12 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+2349019733420">+234 9019733420</a></span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lagos, Nigeria</span></div>
+        <div class="footer-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span><a href="mailto:info@sampeaceltd.com">info@sampeaceltd.com</a></span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Sampeace International Limited</span>. All rights reserved.</p>
+      <p style="font-size:11px;color:#333;">Bottling &amp; Packaging Machinery &middot; Lagos, Nigeria</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── HAMBURGER ── */
+var hamburger = document.getElementById('hamburger');
+var mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', function(){
+  mobileMenu.classList.toggle('open');
+  var s = hamburger.querySelectorAll('span');
+  if(mobileMenu.classList.contains('open')){
+    s[0].style.transform = 'translateY(7px) rotate(45deg)';
+    s[1].style.opacity   = '0';
+    s[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+  } else {
+    s.forEach(function(x){ x.style.transform = ''; x.style.opacity = ''; });
+  }
+});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = this.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){ io.observe(el); });
+  // Trigger elements already in viewport on load
+  setTimeout(function(){
+    els.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0){
+        el.classList.add('visible');
+      }
+    });
+  }, 80);
+})();
+
+/* ── ROLE CARD BAR HOVER — already pure CSS, no JS needed ── */
+</script>
+</body>
+</html>
